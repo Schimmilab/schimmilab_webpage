@@ -22,7 +22,29 @@ function readIndex(): string {
   return readFileSync(join(DIST, "index.html"), "utf-8");
 }
 
-function patchHtml(html: string, title: string, description: string, h1: string): string {
+const SITE = "https://schimmilab.de";
+
+/** Canonical form: trailing slash (nginx serves <route>/index.html), root stays "/". */
+function canonicalUrl(routePath: string): string {
+  if (routePath === "/" || routePath === "") return `${SITE}/`;
+  return `${SITE}${routePath.replace(/\/+$/, "")}/`;
+}
+
+/** Replace exactly one occurrence or fail the build: a changed Vite output must not silently undo the patch. */
+function replaceOnce(html: string, re: RegExp, replacement: string, label: string): string {
+  const hits = html.match(new RegExp(re.source, "g")) ?? [];
+  if (hits.length !== 1) throw new Error(`generate-meta-pages: expected 1 × ${label}, found ${hits.length}`);
+  return html.replace(re, replacement);
+}
+
+function patchHtml(
+  html: string,
+  title: string,
+  description: string,
+  h1: string,
+  routePath: string,
+  ogType: "website" | "article" = "website"
+): string {
   // Inject static skeleton inside #root so crawlers without JS see:
   // - a skip link  → fixes a11y/skip-link
   // - a <main> landmark → fixes a11y/landmark-one-main
@@ -38,13 +60,22 @@ function patchHtml(html: string, title: string, description: string, h1: string)
     `<a href="/medien/">Medien</a><a href="/impressum/">Impressum</a>` +
     `<a href="/datenschutz/">Datenschutz</a></nav>`;
   const skeleton = `<div id="root"><a href="#main-content" style="position:absolute;left:-9999px;top:0">Zum Inhalt springen</a>${nav}<main id="main-content"><h1>${escapeHtml(h1)}</h1><p>${escapeHtml(description)}</p></main></div>`;
-  return html
-    .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
-    .replace(
-      /<meta name="description" content="[^"]*"/,
-      `<meta name="description" content="${escapeAttr(description)}"`
-    )
-    .replace(/<div id="root"><\/div>/, skeleton);
+  const url = canonicalUrl(routePath);
+  const t = escapeAttr(title);
+  const d = escapeAttr(description);
+  const patches: [RegExp, string, string][] = [
+    [/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`, "title"],
+    [/<meta name="description" content="[^"]*"/, `<meta name="description" content="${d}"`, "description"],
+    [/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${url}"`, "canonical"],
+    [/<meta property="og:type" content="[^"]*"/, `<meta property="og:type" content="${ogType}"`, "og:type"],
+    [/<meta property="og:url" content="[^"]*"/, `<meta property="og:url" content="${url}"`, "og:url"],
+    [/<meta property="og:title" content="[^"]*"/, `<meta property="og:title" content="${t}"`, "og:title"],
+    [/<meta property="og:description" content="[^"]*"/, `<meta property="og:description" content="${d}"`, "og:description"],
+    [/<meta name="twitter:title" content="[^"]*"/, `<meta name="twitter:title" content="${t}"`, "twitter:title"],
+    [/<meta name="twitter:description" content="[^"]*"/, `<meta name="twitter:description" content="${d}"`, "twitter:description"],
+    [/<div id="root"><\/div>/, skeleton, "#root"],
+  ];
+  return patches.reduce((acc, [re, rep, label]) => replaceOnce(acc, re, rep, label), html);
 }
 
 function escapeHtml(s: string): string {
@@ -52,7 +83,7 @@ function escapeHtml(s: string): string {
 }
 
 function escapeAttr(s: string): string {
-  return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 }
 
 function writeRoute(routePath: string, html: string): void {
@@ -90,6 +121,62 @@ function parseDataFile(filePath: string): PageData[] {
     });
   }
   return results;
+}
+
+// ── sitemap.xml + robots.txt ───────────────────────────────────────────────
+
+/** id -> ISO date (YYYY-MM-DD) from the `date:` field of a data file. */
+function parseDates(filePath: string): Map<string, string> {
+  const src = readFileSync(filePath, "utf-8");
+  const out = new Map<string, string>();
+  const re = /\bid:\s*[`"]([^`"]+)[`"][\s\S]*?\bdate:\s*"(\d{4}-\d{2}-\d{2})"/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(src)) !== null) out.set(m[1], m[2]);
+  return out;
+}
+
+function maxDate(dates: Iterable<string | undefined>): string | undefined {
+  let best: string | undefined;
+  for (const d of dates) if (d && (!best || d > best)) best = d;
+  return best;
+}
+
+function xmlEscape(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function generateSitemapAndRobots(staticPaths: string[], experimentIds: string[], thoughtIds: string[]): void {
+  const expDates = parseDates(join(ROOT, "client/src/data/experiments.ts"));
+  const thoughtDates = parseDates(join(ROOT, "client/src/data/thoughts.ts"));
+  const expMax = maxDate(expDates.values());
+  const thoughtMax = maxDate(thoughtDates.values());
+  // lastmod only where a real date exists (lists = newest entry); no build date.
+  const listLastmod: Record<string, string | undefined> = {
+    "/": maxDate([expMax, thoughtMax]),
+    "/experimente": expMax,
+    "/gedankenraum": thoughtMax,
+  };
+  const entries: { loc: string; lastmod?: string }[] = [
+    { loc: canonicalUrl("/"), lastmod: listLastmod["/"] },
+    ...staticPaths.map((p) => ({ loc: canonicalUrl(p), lastmod: listLastmod[p] })),
+    ...experimentIds.map((id) => ({ loc: canonicalUrl(`/experimente/${id}`), lastmod: expDates.get(id) })),
+    ...thoughtIds.map((id) => ({ loc: canonicalUrl(`/gedankenraum/${id}`), lastmod: thoughtDates.get(id) })),
+  ];
+  const body = entries
+    .map(
+      (e) =>
+        `  <url>\n    <loc>${xmlEscape(e.loc)}</loc>\n` +
+        (e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>\n` : "") +
+        `  </url>`
+    )
+    .join("\n");
+  writeFileSync(
+    join(DIST, "sitemap.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`,
+    "utf-8"
+  );
+  writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`, "utf-8");
+  console.log(`  ✓ sitemap.xml (${entries.length} URLs) + robots.txt`);
 }
 
 // ── Static routes ──────────────────────────────────────────────────────────
@@ -157,13 +244,14 @@ const homeHtml = patchHtml(
   index,
   "Schimmilab – Experimente zwischen Code, KI und Erkenntnis",
   "Schimmilab ist ein offenes Labor für DevOps, KI, Self-Hosting, Bastelprojekte und Bewusstseins-Experimente. Dokumentierte Neugier von Schimmi.",
-  "Schimmilab – Experimente zwischen Code, KI und Erkenntnis"
+  "Schimmilab – Experimente zwischen Code, KI und Erkenntnis",
+  "/"
 );
 writeFileSync(join(DIST, "index.html"), homeHtml, "utf-8");
 console.log("  ✓ / (homepage)");
 
 for (const route of STATIC_ROUTES) {
-  const html = patchHtml(index, route.title, route.description, route.h1);
+  const html = patchHtml(index, route.title, route.description, route.h1, route.path);
   writeRoute(route.path, html);
 }
 
@@ -174,7 +262,7 @@ const experiments = parseDataFile(
 for (const exp of experiments) {
   const title = `${exp.title} – Schimmilab`;
   const description = exp.excerpt.slice(0, 160);
-  const html = patchHtml(index, title, description, exp.title);
+  const html = patchHtml(index, title, description, exp.title, `/experimente/${exp.id}`, "article");
   writeRoute(`/experimente/${exp.id}`, html);
 }
 
@@ -183,9 +271,31 @@ const thoughts = parseDataFile(join(ROOT, "client/src/data/thoughts.ts"));
 for (const thought of thoughts) {
   const title = `${thought.title} – Schimmilab`;
   const description = thought.excerpt.slice(0, 160);
-  const html = patchHtml(index, title, description, thought.title);
+  const html = patchHtml(index, title, description, thought.title, `/gedankenraum/${thought.id}`, "article");
   writeRoute(`/gedankenraum/${thought.id}`, html);
 }
+
+// 404 page: served by nginx with a real 404 status (error_page), noindex.
+const notFound = replaceOnce(
+  patchHtml(
+    index,
+    "Seite nicht gefunden – Schimmilab",
+    "Diese Seite gibt es nicht (mehr). Zurück zu den Experimenten oder zur Startseite.",
+    "Seite nicht gefunden",
+    "/404"
+  ),
+  /<head>/,
+  '<head>\n    <meta name="robots" content="noindex" />',
+  "<head>"
+);
+writeFileSync(join(DIST, "404.html"), notFound, "utf-8");
+console.log("  ✓ 404.html");
+
+generateSitemapAndRobots(
+  STATIC_ROUTES.map((r) => r.path),
+  experiments.map((e) => e.id),
+  thoughts.map((t) => t.id)
+);
 
 console.log(
   `Done. Generated ${STATIC_ROUTES.length + experiments.length + thoughts.length} route(s).`
