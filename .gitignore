@@ -113,3 +113,18 @@ temp/
 
 # Python cache
 scripts/__pycache__/
+
+# Hallmark (Design-Audit): Screenshots und Befunde, nicht veröffentlichen
+.hallmark/
+
+# Claude SEO (projektbezogen installiert): Laufzeit-Artefakte
+.claude/skills/seo/.venv*
+.claude/skills/seo/runtime-state.json
+.claude/skills/seo/ms-playwright/
+*-audit/
+screenshots/
+
+# Claude SEO: nur lokal, nicht ins öffentliche Repo
+.claude/skills/seo/
+.claude/skills/seo-*/
+.claude/agents/seo-*.md
