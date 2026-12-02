@@ -6,11 +6,12 @@
 
 import { useParams, Link, useLocation } from "wouter";
 import { useEffect, useMemo } from "react";
-import { ArrowLeft, Clock, Tag, FlaskConical, ChevronRight } from "lucide-react";
+import { ArrowLeft, Clock, Tag, FlaskConical, ChevronRight, Info } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import MarkdownContent from "@/components/MarkdownContent";
 import { getExperimentById, experiments } from "@/data/experiments";
+import { HEALTH_NOTICE, hasHealthNotice } from "@/data/disclaimers";
 
 // Section configuration: maps flat field keys to display properties
 const SECTIONS = [
@@ -133,6 +134,18 @@ export default function ExperimentDetail() {
           >
             {experiment.excerpt}
           </p>
+
+          {hasHealthNotice(experiment.id) && (
+            <aside
+              role="note"
+              aria-label="Gesundheitlicher Hinweis"
+              className="flex gap-3 max-w-2xl mb-8 p-4 border border-lab-amber/40 bg-lab-amber/5 text-sm leading-relaxed text-muted-foreground"
+              style={{ fontFamily: "var(--font-body)" }}
+            >
+              <Info className="w-4 h-4 mt-0.5 shrink-0 text-lab-amber" aria-hidden="true" />
+              <p>{HEALTH_NOTICE}</p>
+            </aside>
+          )}
 
           {/* Tags */}
           <div className="flex flex-wrap gap-2">

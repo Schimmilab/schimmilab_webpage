@@ -43,7 +43,8 @@ function patchHtml(
   description: string,
   h1: string,
   routePath: string,
-  ogType: "website" | "article" = "website"
+  ogType: "website" | "article" = "website",
+  notice?: string
 ): string {
   // Inject static skeleton inside #root so crawlers without JS see:
   // - a skip link  → fixes a11y/skip-link
@@ -59,7 +60,7 @@ function patchHtml(
     `<a href="/infrastruktur/">Infrastruktur</a><a href="/gedankenraum/">Gedankenraum</a>` +
     `<a href="/medien/">Medien</a><a href="/impressum/">Impressum</a>` +
     `<a href="/datenschutz/">Datenschutz</a></nav>`;
-  const skeleton = `<div id="root"><a href="#main-content" style="position:absolute;left:-9999px;top:0">Zum Inhalt springen</a>${nav}<main id="main-content"><h1>${escapeHtml(h1)}</h1><p>${escapeHtml(description)}</p></main></div>`;
+  const skeleton = `<div id="root"><a href="#main-content" style="position:absolute;left:-9999px;top:0">Zum Inhalt springen</a>${nav}<main id="main-content"><h1>${escapeHtml(h1)}</h1><p>${escapeHtml(description)}</p>${notice ? `<aside role="note"><p>${escapeHtml(notice)}</p></aside>` : ""}</main></div>`;
   const url = canonicalUrl(routePath);
   const t = escapeAttr(title);
   const d = escapeAttr(description);
@@ -259,10 +260,19 @@ for (const route of STATIC_ROUTES) {
 const experiments = parseDataFile(
   join(ROOT, "client/src/data/experiments.ts")
 );
+
+// Health notices (client/src/data/disclaimers.ts, plain-text parse like the data files).
+const disclaimerSrc = readFileSync(join(ROOT, "client/src/data/disclaimers.ts"), "utf-8");
+const noticeIds = [...(disclaimerSrc.match(/HEALTH_NOTICE_IDS[^=]*=\s*\[([\s\S]*?)\]/)?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+const noticeText = [...(disclaimerSrc.match(/HEALTH_NOTICE\s*=\s*([\s\S]*?);/)?.[1] ?? "").matchAll(/"([^"]*)"/g)].map((m) => m[1]).join("");
+if (noticeIds.length === 0 || !noticeText) throw new Error("generate-meta-pages: disclaimers.ts could not be parsed");
+const knownIds = new Set(experiments.map((e) => e.id));
+const missing = noticeIds.filter((id) => !knownIds.has(id));
+if (missing.length) throw new Error(`generate-meta-pages: health notice for unknown experiment(s): ${missing.join(", ")}`);
 for (const exp of experiments) {
   const title = `${exp.title} – Schimmilab`;
   const description = exp.excerpt.slice(0, 160);
-  const html = patchHtml(index, title, description, exp.title, `/experimente/${exp.id}`, "article");
+  const html = patchHtml(index, title, description, exp.title, `/experimente/${exp.id}`, "article", noticeIds.includes(exp.id) ? noticeText : undefined);
   writeRoute(`/experimente/${exp.id}`, html);
 }
 
