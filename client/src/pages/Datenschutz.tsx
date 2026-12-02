@@ -20,16 +20,16 @@ export default function Datenschutz() {
         <div className="container">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-[#00d4ff] transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-lab-cyan transition-colors mb-8"
             style={{ fontFamily: "var(--font-mono)" }}
           >
             <ArrowLeft className="w-3 h-3" />
             zurück
           </Link>
-          <p className="text-xs text-[#00d4ff] uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
+          <p className="text-xs text-lab-cyan uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
             // Rechtliches
           </p>
-          <h1 className="text-4xl md:text-5xl font-bold" style={{ fontFamily: "var(--font-display)" }}>
+          <h1 className="text-4xl md:text-5xl font-bold [overflow-wrap:break-word] min-w-0" style={{ fontFamily: "var(--font-display)" }}>
             Datenschutzerklärung
           </h1>
         </div>
@@ -39,7 +39,7 @@ export default function Datenschutz() {
         <div className="container max-w-2xl space-y-10">
 
           <div className="space-y-3">
-            <p className="text-xs text-[#00d4ff] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-xs text-lab-cyan uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
               // 1. Verantwortlicher
             </p>
             <div className="text-sm text-muted-foreground leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>
@@ -47,7 +47,7 @@ export default function Datenschutz() {
               <p>Seilerstr. 25, 71144 Steinenbronn</p>
               <p>
                 E-Mail:{" "}
-                <a href="mailto:schimmi@schimmilab.de" className="text-[#00d4ff] hover:text-[#00d4ff]/80 transition-colors">
+                <a href="mailto:schimmi@schimmilab.de" className="text-lab-cyan hover:text-lab-cyan/80 transition-colors">
                   schimmi@schimmilab.de
                 </a>
               </p>
@@ -55,7 +55,7 @@ export default function Datenschutz() {
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs text-[#00d4ff] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-xs text-lab-cyan uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
               // 2. Allgemeines zur Datenverarbeitung
             </p>
             <div className="text-sm text-muted-foreground leading-relaxed space-y-3" style={{ fontFamily: "var(--font-body)" }}>
@@ -69,7 +69,7 @@ export default function Datenschutz() {
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs text-[#00d4ff] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-xs text-lab-cyan uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
               // 3. Hosting
             </p>
             <div className="text-sm text-muted-foreground leading-relaxed space-y-3" style={{ fontFamily: "var(--font-body)" }}>
@@ -95,7 +95,7 @@ export default function Datenschutz() {
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs text-[#00d4ff] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-xs text-lab-cyan uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
               // 4. Cookies
             </p>
             <div className="text-sm text-muted-foreground leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>
@@ -108,7 +108,7 @@ export default function Datenschutz() {
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs text-[#00d4ff] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-xs text-lab-cyan uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
               // 5. Analyse & Tracking
             </p>
             <div className="text-sm text-muted-foreground leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>
@@ -123,7 +123,7 @@ export default function Datenschutz() {
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs text-[#00d4ff] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-xs text-lab-cyan uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
               // 6. Kontaktaufnahme
             </p>
             <div className="text-sm text-muted-foreground leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>
@@ -138,7 +138,7 @@ export default function Datenschutz() {
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs text-[#00d4ff] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-xs text-lab-cyan uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
               // 7. Externe Inhalte & Schriften
             </p>
             <div className="text-sm text-muted-foreground leading-relaxed space-y-3" style={{ fontFamily: "var(--font-body)" }}>
@@ -152,7 +152,7 @@ export default function Datenschutz() {
                   href="https://policies.google.com/privacy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#00d4ff] hover:text-[#00d4ff]/80 transition-colors"
+                  className="text-lab-cyan hover:text-lab-cyan/80 transition-colors"
                 >
                   Google Datenschutzerklärung
                 </a>
@@ -178,7 +178,7 @@ export default function Datenschutz() {
                   href="https://policies.google.com/privacy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#00d4ff] hover:text-[#00d4ff]/80 transition-colors"
+                  className="text-lab-cyan hover:text-lab-cyan/80 transition-colors"
                 >
                   Google Datenschutzerklärung
                 </a>
@@ -188,7 +188,7 @@ export default function Datenschutz() {
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs text-[#00d4ff] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-xs text-lab-cyan uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
               // 8. Ihre Rechte
             </p>
             <div className="text-sm text-muted-foreground leading-relaxed space-y-3" style={{ fontFamily: "var(--font-body)" }}>
@@ -203,7 +203,7 @@ export default function Datenschutz() {
               </ul>
               <p>
                 Zur Ausübung dieser Rechte wenden Sie sich bitte an:{" "}
-                <a href="mailto:schimmi@schimmilab.de" className="text-[#00d4ff] hover:text-[#00d4ff]/80 transition-colors">
+                <a href="mailto:schimmi@schimmilab.de" className="text-lab-cyan hover:text-lab-cyan/80 transition-colors">
                   schimmi@schimmilab.de
                 </a>
               </p>
@@ -211,7 +211,7 @@ export default function Datenschutz() {
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs text-[#00d4ff] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-xs text-lab-cyan uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
               // 9. Beschwerderecht
             </p>
             <div className="text-sm text-muted-foreground leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>
@@ -225,7 +225,7 @@ export default function Datenschutz() {
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs text-[#00d4ff] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-xs text-lab-cyan uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
               // 10. Aktualität
             </p>
             <div className="text-sm text-muted-foreground leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>

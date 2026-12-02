@@ -20,13 +20,13 @@ export default function Impressum() {
         <div className="container">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-[#00d4ff] transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-lab-cyan transition-colors mb-8"
             style={{ fontFamily: "var(--font-mono)" }}
           >
             <ArrowLeft className="w-3 h-3" />
             zurück
           </Link>
-          <p className="text-xs text-[#00d4ff] uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
+          <p className="text-xs text-lab-cyan uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
             // Rechtliches
           </p>
           <h1 className="text-4xl md:text-5xl font-bold" style={{ fontFamily: "var(--font-display)" }}>
@@ -39,7 +39,7 @@ export default function Impressum() {
         <div className="container max-w-2xl space-y-10">
 
           <div className="space-y-3">
-            <p className="text-xs text-[#00d4ff] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-xs text-lab-cyan uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
               // Angaben gemäß § 5 TMG
             </p>
             <div className="text-muted-foreground leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>
@@ -51,7 +51,7 @@ export default function Impressum() {
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs text-[#00d4ff] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-xs text-lab-cyan uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
               // Kontakt
             </p>
             <div className="text-muted-foreground leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>
@@ -59,7 +59,7 @@ export default function Impressum() {
                 E-Mail:{" "}
                 <a
                   href="mailto:schimmi@schimmilab.de"
-                  className="text-[#00d4ff] hover:text-[#00d4ff]/80 transition-colors"
+                  className="text-lab-cyan hover:text-lab-cyan/80 transition-colors"
                 >
                   schimmi@schimmilab.de
                 </a>
@@ -69,7 +69,7 @@ export default function Impressum() {
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs text-[#00d4ff] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-xs text-lab-cyan uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
               // Verantwortlich für den Inhalt (§ 18 Abs. 2 MStV)
             </p>
             <div className="text-muted-foreground leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>
@@ -80,7 +80,7 @@ export default function Impressum() {
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs text-[#00d4ff] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-xs text-lab-cyan uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
               // Haftungsausschluss
             </p>
             <div className="text-sm text-muted-foreground leading-relaxed space-y-4" style={{ fontFamily: "var(--font-body)" }}>
@@ -106,7 +106,7 @@ export default function Impressum() {
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs text-[#00d4ff] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-xs text-lab-cyan uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
               // Haftung für Links
             </p>
             <div className="text-sm text-muted-foreground leading-relaxed space-y-4" style={{ fontFamily: "var(--font-body)" }}>
@@ -127,7 +127,7 @@ export default function Impressum() {
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs text-[#00d4ff] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-xs text-lab-cyan uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
               // Urheberrecht
             </p>
             <div className="text-sm text-muted-foreground leading-relaxed space-y-4" style={{ fontFamily: "var(--font-body)" }}>

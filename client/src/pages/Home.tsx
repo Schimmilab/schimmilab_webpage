@@ -6,7 +6,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import { Link } from "wouter";
-import { ArrowRight, FlaskConical, Brain, Server, Video, ChevronRight, Terminal, Cpu, GitBranch, Layers, Play } from "lucide-react";
+import { ArrowRight, FlaskConical, Brain, Server, Video, ChevronRight, Terminal, Cpu, GitBranch, Layers, Play, Settings, Building2, Wrench, Microscope } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { experiments as allExperiments } from "@/data/experiments";
@@ -92,7 +92,7 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#00d4ff] focus:text-background focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-lab-cyan focus:text-background focus:font-semibold"
       >
         Zum Hauptinhalt springen
       </a>
@@ -106,7 +106,7 @@ export default function Home() {
 
       {/* ─── HERO ─── */}
       <section
-        className="relative min-h-screen flex items-center overflow-hidden"
+        className="relative min-h-svh flex items-center overflow-hidden"
         style={{
           backgroundImage: `url(/bg/hero-bg.webp)`,
           backgroundSize: "cover",
@@ -127,9 +127,9 @@ export default function Home() {
               className="flex items-center gap-3 mb-6 animate-slide-up"
               style={{ fontFamily: "var(--font-mono)" }}
             >
-              <span className="text-[#00d4ff] text-sm">$</span>
+              <span className="text-lab-cyan text-sm">$</span>
               <span className="text-muted-foreground text-sm">init schimmilab --mode=public</span>
-              <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)] animate-pulse ml-2" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_color-mix(in_oklab,var(--lab-signal)_80%,transparent)] animate-pulse ml-2" />
             </div>
 
             {/* Main headline */}
@@ -138,7 +138,7 @@ export default function Home() {
               style={{ fontFamily: "var(--font-display)" }}
             >
               <span className="block text-foreground">Schimmi</span>
-              <span className="block text-[#00d4ff]">Lab</span>
+              <span className="block text-lab-cyan">Lab</span>
             </h1>
 
             {/* Typewriter subtitle */}
@@ -148,7 +148,7 @@ export default function Home() {
             >
               {heroText}
               {!heroDone && (
-                <span className="inline-block w-0.5 h-6 bg-[#00d4ff] ml-1 animate-pulse align-middle" />
+                <span className="inline-block w-0.5 h-6 bg-lab-cyan ml-1 animate-pulse align-middle" />
               )}
             </p>
 
@@ -165,7 +165,7 @@ export default function Home() {
             <div className="flex flex-wrap gap-4 animate-slide-up-delay-4">
               <Link
                 href="/experimente"
-                className="flex items-center gap-2 px-6 py-3 bg-[#00d4ff] text-background font-semibold text-sm hover:bg-[#00d4ff]/90 transition-all duration-200 hover:shadow-[0_0_20px_rgba(0,212,255,0.4)]"
+                className="flex items-center gap-2 px-6 py-3 bg-lab-cyan text-background font-semibold text-sm hover:bg-lab-cyan/90 transition duration-200 hover:shadow-[0_0_20px_color-mix(in_oklab,var(--lab-cyan)_40%,transparent)]"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 <FlaskConical className="w-4 h-4" />
@@ -174,7 +174,7 @@ export default function Home() {
               </Link>
               <Link
                 href="/infrastruktur"
-                className="flex items-center gap-2 px-6 py-3 border border-[#00d4ff]/40 text-[#00d4ff] text-sm font-semibold hover:bg-[#00d4ff]/10 transition-all duration-200"
+                className="flex items-center gap-2 px-6 py-3 border border-lab-cyan/40 text-lab-cyan text-sm font-semibold hover:bg-lab-cyan/10 transition duration-200"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 <Server className="w-4 h-4" />
@@ -186,8 +186,8 @@ export default function Home() {
 
         {/* Scroll indicator */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-          <div className="w-px h-12 bg-gradient-to-b from-[#00d4ff]/60 to-transparent animate-pulse" />
-          <div className="w-1.5 h-1.5 rounded-full bg-[#00d4ff]/60" />
+          <div className="w-px h-12 bg-gradient-to-b from-lab-cyan/60 to-transparent animate-pulse" />
+          <div className="w-1.5 h-1.5 rounded-full bg-lab-cyan/60" />
         </div>
       </section>
 
@@ -196,14 +196,14 @@ export default function Home() {
         <div className="container">
           <div className="flex flex-wrap items-center gap-6 md:gap-10 text-xs text-muted-foreground" style={{ fontFamily: "var(--font-mono)" }}>
             {[
-              { label: "DevOps-Stratege", icon: "⚙️" },
-              { label: "Self-Hosting Architekt", icon: "🏗️" },
-              { label: "KI-Explorer", icon: "🧠" },
-              { label: "Bastler", icon: "🔧" },
-              { label: "Systemdenker", icon: "🔬" },
+              { label: "DevOps-Stratege", icon: Settings },
+              { label: "Self-Hosting Architekt", icon: Building2 },
+              { label: "KI-Explorer", icon: Brain },
+              { label: "Bastler", icon: Wrench },
+              { label: "Systemdenker", icon: Microscope },
             ].map((item) => (
               <div key={item.label} className="flex items-center gap-2">
-                <span>{item.icon}</span>
+                <item.icon className="h-3.5 w-3.5 text-lab-cyan" aria-hidden="true" />
                 <span className="uppercase tracking-widest">{item.label}</span>
               </div>
             ))}
@@ -215,23 +215,23 @@ export default function Home() {
       <section className="py-20 md:py-28">
         <div
           ref={experimentsSection.ref}
-          className={`container transition-all duration-700 ${experimentsSection.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+          className={`container transition duration-700 ${experimentsSection.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
         >
           {/* Section header */}
           <div className="flex items-end justify-between mb-12">
             <div>
-              <p className="text-xs text-[#00d4ff] uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
+              <p className="text-xs text-lab-cyan uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
                 // 01 — Letzte Experimente
               </p>
               <h2 className="text-3xl md:text-4xl font-bold" style={{ fontFamily: "var(--font-display)" }}>
                 Im Labor passiert
                 <br />
-                <span className="text-[#00d4ff]">gerade Folgendes</span>
+                <span className="text-lab-cyan">gerade Folgendes</span>
               </h2>
             </div>
             <Link
               href="/experimente"
-              className="hidden md:flex items-center gap-2 text-sm text-muted-foreground hover:text-[#00d4ff] transition-colors"
+              className="hidden md:flex items-center gap-2 text-sm text-muted-foreground hover:text-lab-cyan transition-colors"
               style={{ fontFamily: "var(--font-body)" }}
             >
               Alle Experimente
@@ -245,7 +245,7 @@ export default function Home() {
               <Link
                 key={exp.id}
                 href={`/experimente/${exp.id}`}
-                className="group relative border border-border bg-card hover:border-[#00d4ff]/50 transition-all duration-300 hover:shadow-[0_0_25px_rgba(0,212,255,0.12)] hover:-translate-y-1 p-6 flex flex-col gap-4 cursor-pointer"
+                className="group relative border border-border bg-card hover:border-lab-cyan/50 transition duration-300 hover:shadow-[0_0_25px_color-mix(in_oklab,var(--lab-cyan)_12%,transparent)] hover:-translate-y-1 p-6 flex flex-col gap-4 cursor-pointer"
                 style={{ transitionDelay: `${i * 80}ms` }}
               >
                 {/* Card header */}
@@ -273,13 +273,13 @@ export default function Home() {
                 </div>
 
                 {/* Category */}
-                <p className="text-xs text-[#00d4ff] uppercase tracking-wider" style={{ fontFamily: "var(--font-mono)" }}>
+                <p className="text-xs text-lab-cyan uppercase tracking-wider" style={{ fontFamily: "var(--font-mono)" }}>
                   {exp.category}
                 </p>
 
                 {/* Title */}
                 <h3
-                  className="text-lg font-semibold text-foreground group-hover:text-[#00d4ff] transition-colors leading-snug"
+                  className="text-lg font-semibold text-foreground group-hover:text-lab-cyan transition-colors leading-snug"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   {exp.title}
@@ -304,7 +304,7 @@ export default function Home() {
                 </div>
 
                 {/* Mehr lesen link */}
-                <div className="flex items-center gap-1 text-xs text-[#00d4ff] opacity-0 group-hover:opacity-100 transition-opacity" style={{ fontFamily: "var(--font-mono)" }}>
+                <div className="flex items-center gap-1 text-xs text-lab-cyan opacity-0 group-hover:opacity-100 transition-opacity" style={{ fontFamily: "var(--font-mono)" }}>
                   <span>Mehr lesen</span>
                   <ArrowRight className="w-3 h-3" />
                 </div>
@@ -315,7 +315,7 @@ export default function Home() {
           <div className="mt-6 md:hidden">
             <Link
               href="/experimente"
-              className="flex items-center gap-2 text-sm text-[#00d4ff]"
+              className="flex items-center gap-2 text-sm text-lab-cyan"
               style={{ fontFamily: "var(--font-body)" }}
             >
               Alle Experimente
@@ -333,15 +333,15 @@ export default function Home() {
             {/* Gedanken */}
             <div
               ref={thoughtsSection.ref}
-              className={`transition-all duration-700 ${thoughtsSection.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+              className={`transition duration-700 ${thoughtsSection.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
             >
-              <p className="text-xs text-[#f59e0b] uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
+              <p className="text-xs text-lab-amber uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
                 // 02 — Gedanken & Erkenntnisse
               </p>
               <h2 className="text-2xl md:text-3xl font-bold mb-8" style={{ fontFamily: "var(--font-display)" }}>
                 Wenn Technik auf
                 <br />
-                <span className="text-[#f59e0b]">Bewusstsein trifft</span>
+                <span className="text-lab-amber">Bewusstsein trifft</span>
               </h2>
 
               <div className="space-y-4">
@@ -349,11 +349,11 @@ export default function Home() {
                   <Link
                     key={thought.id}
                     href={`/gedankenraum/${thought.id}`}
-                    className="group border border-border bg-card hover:border-[#f59e0b]/40 transition-all duration-300 p-5 flex gap-4"
+                    className="group border border-border bg-card hover:border-lab-amber/40 transition duration-300 p-5 flex gap-4"
                   >
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
-                        <span className="text-xs text-[#f59e0b]" style={{ fontFamily: "var(--font-mono)" }}>
+                        <span className="text-xs text-lab-amber" style={{ fontFamily: "var(--font-mono)" }}>
                           {thought.tags[0] || "Gedanke"}
                         </span>
                         <span className="text-xs text-muted-foreground" style={{ fontFamily: "var(--font-mono)" }}>
@@ -361,7 +361,7 @@ export default function Home() {
                         </span>
                       </div>
                       <h3
-                        className="font-semibold text-foreground group-hover:text-[#f59e0b] transition-colors mb-2"
+                        className="font-semibold text-foreground group-hover:text-lab-amber transition-colors mb-2"
                         style={{ fontFamily: "var(--font-display)" }}
                       >
                         {thought.title}
@@ -370,14 +370,14 @@ export default function Home() {
                         {thought.excerpt}
                       </p>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-[#f59e0b] transition-colors flex-shrink-0 mt-1" />
+                    <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-lab-amber transition-colors flex-shrink-0 mt-1" />
                   </Link>
                 ))}
               </div>
 
               <Link
                 href="/gedankenraum"
-                className="mt-6 flex items-center gap-2 text-sm text-[#f59e0b] hover:text-[#f59e0b]/80 transition-colors"
+                className="mt-6 flex items-center gap-2 text-sm text-lab-amber hover:text-lab-amber/80 transition-colors"
                 style={{ fontFamily: "var(--font-body)" }}
               >
                 Alle Gedanken
@@ -388,15 +388,15 @@ export default function Home() {
             {/* Infrastruktur */}
             <div
               ref={infraSection.ref}
-              className={`transition-all duration-700 delay-200 ${infraSection.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+              className={`transition duration-700 delay-200 ${infraSection.inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
             >
-              <p className="text-xs text-[#00d4ff] uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
+              <p className="text-xs text-lab-cyan uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
                 // 03 — Infrastruktur
               </p>
               <h2 className="text-2xl md:text-3xl font-bold mb-8" style={{ fontFamily: "var(--font-display)" }}>
                 Viele reden.
                 <br />
-                <span className="text-[#00d4ff]">Ich dokumentiere.</span>
+                <span className="text-lab-cyan">Ich dokumentiere.</span>
               </h2>
 
               {/* Infra image */}
@@ -411,8 +411,8 @@ export default function Home() {
                 <div className="absolute inset-0 bg-background/60" />
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="text-center">
-                    <Terminal className="w-8 h-8 text-[#00d4ff] mx-auto mb-2" />
-                    <p className="text-sm text-[#00d4ff]" style={{ fontFamily: "var(--font-mono)" }}>
+                    <Terminal className="w-8 h-8 text-lab-cyan mx-auto mb-2" />
+                    <p className="text-sm text-lab-cyan" style={{ fontFamily: "var(--font-mono)" }}>
                       $ docker ps --all
                     </p>
                   </div>
@@ -424,9 +424,9 @@ export default function Home() {
                 {infraHighlights.map((item) => (
                   <div
                     key={item.label}
-                    className="border border-border bg-card p-4 flex items-start gap-3 hover:border-[#00d4ff]/40 transition-colors"
+                    className="border border-border bg-card p-4 flex items-start gap-3 hover:border-lab-cyan/40 transition-colors"
                   >
-                    <item.icon className="w-4 h-4 text-[#00d4ff] flex-shrink-0 mt-0.5" />
+                    <item.icon className="w-4 h-4 text-lab-cyan flex-shrink-0 mt-0.5" />
                     <div>
                       <p className="text-sm font-medium text-foreground" style={{ fontFamily: "var(--font-display)" }}>
                         {item.label}
@@ -441,7 +441,7 @@ export default function Home() {
 
               <Link
                 href="/infrastruktur"
-                className="mt-6 flex items-center gap-2 text-sm text-[#00d4ff] hover:text-[#00d4ff]/80 transition-colors"
+                className="mt-6 flex items-center gap-2 text-sm text-lab-cyan hover:text-lab-cyan/80 transition-colors"
                 style={{ fontFamily: "var(--font-body)" }}
               >
                 Architektur erkunden
@@ -460,7 +460,7 @@ export default function Home() {
                 Lokal gehostet, deshalb kein Drittanbieter-Request beim Seitenaufruf. */}
             <Link
               href="/medien"
-              className="group w-full md:w-1/2 h-64 md:h-80 relative overflow-hidden border border-border flex-shrink-0 block"
+              className="group w-full md:w-1/2 aspect-video md:aspect-auto md:h-80 relative overflow-hidden border border-border flex-shrink-0 block"
             >
               <img
                 src="/medien/schimmilab-pilot-vorstellung.webp"
@@ -472,12 +472,12 @@ export default function Home() {
               />
               <span className="absolute inset-0 bg-background/35 transition-colors group-hover:bg-background/20" />
               <span className="absolute inset-0 flex items-center justify-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#00d4ff]/60 bg-background/70 backdrop-blur-sm transition-all group-hover:scale-110 group-hover:border-[#00d4ff]">
-                  <Play className="ml-0.5 h-5 w-5 text-[#00d4ff]" fill="currentColor" />
+                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-lab-cyan/60 bg-background/70 backdrop-blur-sm transition group-hover:scale-110 group-hover:border-lab-cyan">
+                  <Play className="ml-0.5 h-5 w-5 text-lab-cyan" fill="currentColor" />
                 </span>
               </span>
               <span
-                className="absolute bottom-3 left-3 text-xs uppercase tracking-widest px-3 py-1.5 border border-[#00d4ff]/40 text-[#00d4ff] bg-background/70"
+                className="absolute bottom-3 left-3 text-xs uppercase tracking-widest px-3 py-1.5 border border-lab-cyan/40 text-lab-cyan bg-background/70"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
                 // Kanal ist live
@@ -486,13 +486,13 @@ export default function Home() {
 
             {/* Text */}
             <div>
-              <p className="text-xs text-[#00d4ff] uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
+              <p className="text-xs text-lab-cyan uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
                 // 04 — Medien
               </p>
               <h2 className="text-2xl md:text-3xl font-bold mb-4" style={{ fontFamily: "var(--font-display)" }}>
                 Schimmilab als
                 <br />
-                <span className="text-[#00d4ff]">technische Schwester</span>
+                <span className="text-lab-cyan">technische Schwester</span>
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-6" style={{ fontFamily: "var(--font-body)" }}>
                 Der YouTube-Kanal ist online. Jeden Sonntag um 19:30 kommt eine Folge —
@@ -501,7 +501,7 @@ export default function Home() {
               </p>
               <Link
                 href="/medien"
-                className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#00d4ff]/40 text-[#00d4ff] text-sm hover:bg-[#00d4ff]/10 transition-all duration-200"
+                className="inline-flex items-center gap-2 px-5 py-2.5 border border-lab-cyan/40 text-lab-cyan text-sm hover:bg-lab-cyan/10 transition duration-200"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 <Video className="w-4 h-4" />
@@ -521,12 +521,12 @@ export default function Home() {
               // Was ist Schimmilab?
             </p>
             <blockquote
-              className="text-xl md:text-2xl font-medium text-foreground leading-relaxed border-l-2 border-[#00d4ff] pl-6"
+              className="text-xl md:text-2xl font-medium text-foreground leading-relaxed border-l-2 border-lab-cyan pl-6"
               style={{ fontFamily: "var(--font-display)" }}
             >
               "Schimmilab ist mein öffentliches Experimentierfeld. Technik + KI + Basteln + Erkenntnisarbeit.
               Nicht Marketing. Nicht Influencer. Sondern{" "}
-              <span className="text-[#00d4ff]">dokumentierte Neugier</span>."
+              <span className="text-lab-cyan">dokumentierte Neugier</span>."
             </blockquote>
             <p className="mt-4 text-sm text-muted-foreground" style={{ fontFamily: "var(--font-mono)" }}>
               — Schimmi, Senior Embedded DevOps Specialist

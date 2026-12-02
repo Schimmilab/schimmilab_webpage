@@ -38,13 +38,13 @@ export default function Navigation() {
       {/* Skip link for keyboard/screen-reader accessibility */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-background focus:text-[#00d4ff] focus:border focus:border-[#00d4ff] focus:text-sm focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-background focus:text-lab-cyan focus:border focus:border-lab-cyan focus:text-sm focus:font-semibold"
         style={{ fontFamily: "var(--font-display)" }}
       >
         Zum Inhalt springen
       </a>
       <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition duration-300 ${
         scrolled
           ? "bg-background/90 backdrop-blur-md border-b border-border"
           : "bg-transparent"
@@ -60,10 +60,10 @@ export default function Navigation() {
                 className="text-base md:text-lg font-bold text-foreground tracking-tight"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                schimmi<span className="text-[#00d4ff]">lab</span>
+                schimmi<span className="text-lab-cyan">lab</span>
               </span>
               <span
-                className="text-[10px] text-muted-foreground tracking-widest uppercase"
+                className="text-[11px] text-muted-foreground tracking-widest uppercase"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
                 v2.0.26
@@ -79,22 +79,22 @@ export default function Navigation() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`relative px-4 py-2 text-sm transition-all duration-200 group flex items-center gap-2 ${
+                    className={`relative px-4 py-2 text-sm transition duration-200 group flex items-center gap-2 ${
                       isActive
-                        ? "text-[#00d4ff]"
+                        ? "text-lab-cyan"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                     style={{ fontFamily: "var(--font-display)" }}
                   >
                     <span
-                      className="text-[10px] font-mono opacity-40 group-hover:opacity-70 transition-opacity"
+                      className="text-[11px] font-mono opacity-40 group-hover:opacity-70 transition-opacity"
                       style={{ fontFamily: "var(--font-mono)" }}
                     >
                       {link.prefix}
                     </span>
                     {link.label}
                     {isActive && (
-                      <span className="absolute bottom-0 left-4 right-4 h-px bg-[#00d4ff] shadow-[0_0_8px_rgba(0,212,255,0.8)]" />
+                      <span className="absolute bottom-0 left-4 right-4 h-px bg-lab-cyan shadow-[0_0_8px_color-mix(in_oklab,var(--lab-cyan)_80%,transparent)]" />
                     )}
                   </Link>
                 </li>
@@ -104,7 +104,7 @@ export default function Navigation() {
 
           {/* Status indicator */}
           <div className="hidden md:flex items-center gap-2 text-xs text-muted-foreground" style={{ fontFamily: "var(--font-mono)" }}>
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_color-mix(in_oklab,var(--lab-signal)_80%,transparent)] animate-pulse" />
             <span>ONLINE</span>
           </div>
 
@@ -129,9 +129,9 @@ export default function Navigation() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`flex items-center gap-3 px-3 py-3 rounded transition-all duration-200 ${
+                    className={`flex items-center gap-3 px-3 py-3 rounded transition duration-200 ${
                       isActive
-                        ? "text-[#00d4ff] bg-[#00d4ff]/5 border-l-2 border-[#00d4ff]"
+                        ? "text-lab-cyan bg-lab-cyan/5 border-l-2 border-lab-cyan"
                         : "text-muted-foreground hover:text-foreground hover:bg-white/5"
                     }`}
                     style={{ fontFamily: "var(--font-display)" }}

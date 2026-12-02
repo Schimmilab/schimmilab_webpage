@@ -10,7 +10,7 @@ export default function LabMark({ className = "w-8 h-8" }: LabMarkProps) {
   return (
     <svg
       viewBox="0 0 32 32"
-      className={`${className} transition-[filter] duration-300 group-hover:drop-shadow-[0_0_6px_rgba(0,212,255,0.5)]`}
+      className={`${className} transition-[filter] duration-300 group-hover:drop-shadow-[0_0_6px_color-mix(in_oklab,var(--lab-cyan)_50%,transparent)]`}
       fill="none"
       stroke="#00d4ff"
       strokeWidth={1.5}
