@@ -78,7 +78,7 @@ export default function Gedankenraum() {
         <div className="absolute inset-0 hex-pattern opacity-20" />
         <div className="relative z-10 container">
           <p
-            className="text-xs text-[#f59e0b] uppercase tracking-widest mb-3"
+            className="text-xs text-lab-amber uppercase tracking-widest mb-3"
             style={{ fontFamily: "var(--font-mono)" }}
           >
             // 03 — Gedankenraum
@@ -89,7 +89,7 @@ export default function Gedankenraum() {
           >
             Kein Geschwurbel.
             <br />
-            <span className="text-[#f59e0b]">Saubere Argumentation.</span>
+            <span className="text-lab-amber">Saubere Argumentation.</span>
           </h1>
           <p
             className="text-muted-foreground max-w-xl leading-relaxed"
@@ -115,7 +115,7 @@ export default function Gedankenraum() {
         <section className="py-16 border-b border-border">
           <div className="container">
             <p
-              className="text-xs text-[#f59e0b] uppercase tracking-widest mb-6"
+              className="text-xs text-lab-amber uppercase tracking-widest mb-6"
               style={{ fontFamily: "var(--font-mono)" }}
             >
               // Aktueller Gedanke
@@ -155,7 +155,7 @@ export default function Gedankenraum() {
                   {featured.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-xs px-2 py-0.5 bg-[#f59e0b]/10 text-[#f59e0b] border border-[#f59e0b]/30"
+                      className="text-xs px-2 py-0.5 bg-lab-amber/10 text-lab-amber border border-lab-amber/30"
                       style={{ fontFamily: "var(--font-mono)" }}
                     >
                       {tag}
@@ -167,7 +167,7 @@ export default function Gedankenraum() {
                 {!featured.isFallback ? (
                   <Link
                     href={`/gedankenraum/${featured.id}`}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#f59e0b] text-background text-sm font-semibold hover:bg-[#f59e0b]/90 transition-all duration-200"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-lab-amber text-background text-sm font-semibold hover:bg-lab-amber/90 transition duration-200"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
                     <Brain className="w-4 h-4" />
@@ -175,7 +175,7 @@ export default function Gedankenraum() {
                   </Link>
                 ) : (
                   <div
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#f59e0b]/10 text-[#f59e0b]/60 border border-[#f59e0b]/20 text-sm font-semibold select-none"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-lab-amber/10 text-lab-amber/60 border border-lab-amber/20 text-sm font-semibold select-none"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
                     <Brain className="w-4 h-4" />
@@ -185,9 +185,9 @@ export default function Gedankenraum() {
               </div>
 
               {/* Right: content preview */}
-              <div className="border border-[#f59e0b]/30 bg-card p-6">
+              <div className="border border-lab-amber/30 bg-card p-6">
                 <p
-                  className="text-xs text-[#f59e0b] mb-4 uppercase tracking-widest"
+                  className="text-xs text-lab-amber mb-4 uppercase tracking-widest"
                   style={{ fontFamily: "var(--font-mono)" }}
                 >
                   // Auszug
@@ -199,7 +199,7 @@ export default function Gedankenraum() {
                       accentColor="#f59e0b"
                     />
                     <p
-                      className="text-[#f59e0b] text-xs mt-2"
+                      className="text-lab-amber text-xs mt-2"
                       style={{ fontFamily: "var(--font-mono)" }}
                     >
                       [...] Vollständiger Artikel →
@@ -224,7 +224,7 @@ export default function Gedankenraum() {
         <section className="py-16">
           <div className="container">
             <p
-              className="text-xs text-[#f59e0b] uppercase tracking-widest mb-8"
+              className="text-xs text-lab-amber uppercase tracking-widest mb-8"
               style={{ fontFamily: "var(--font-mono)" }}
             >
               // Weitere Gedanken
@@ -235,7 +235,7 @@ export default function Gedankenraum() {
                   <Link
                     key={article.id}
                     href={`/gedankenraum/${article.id}`}
-                    className="group border border-border bg-card hover:border-[#f59e0b]/40 transition-all duration-300 p-6 flex flex-col gap-4"
+                    className="group border border-border bg-card hover:border-lab-amber/40 transition duration-300 p-6 flex flex-col gap-4"
                     style={{ animationDelay: `${i * 80}ms` }}
                   >
                     <ArticleCardContent article={article} />
@@ -259,7 +259,7 @@ export default function Gedankenraum() {
       {allItems.length === 0 && (
         <section className="py-32">
           <div className="container text-center">
-            <Brain className="w-12 h-12 text-[#f59e0b]/40 mx-auto mb-6" />
+            <Brain className="w-12 h-12 text-lab-amber/40 mx-auto mb-6" />
             <p
               className="text-xs text-muted-foreground uppercase tracking-widest mb-4"
               style={{ fontFamily: "var(--font-mono)" }}
@@ -289,7 +289,7 @@ export default function Gedankenraum() {
               // Verbindung zu Arcanara
             </p>
             <blockquote
-              className="text-lg font-medium text-foreground leading-relaxed border-l-2 border-[#f59e0b] pl-6"
+              className="text-lg font-medium text-foreground leading-relaxed border-l-2 border-lab-amber pl-6"
               style={{ fontFamily: "var(--font-display)" }}
             >
               "Schimmilab ist die technische Schwester von Arcanara. Wo Arcanara
@@ -337,7 +337,7 @@ function ArticleCardContent({
         </span>
       </div>
       <h3
-        className="text-lg font-semibold text-foreground group-hover:text-[#f59e0b] transition-colors leading-snug"
+        className="text-lg font-semibold text-foreground group-hover:text-lab-amber transition-colors leading-snug"
         style={{ fontFamily: "var(--font-display)" }}
       >
         {article.title}
@@ -362,7 +362,7 @@ function ArticleCardContent({
       </div>
       {!isFallback && (
         <div
-          className="flex items-center gap-1 text-xs text-[#f59e0b] opacity-0 group-hover:opacity-100 transition-opacity"
+          className="flex items-center gap-1 text-xs text-lab-amber opacity-0 group-hover:opacity-100 transition-opacity"
           style={{ fontFamily: "var(--font-mono)" }}
         >
           <span>Weiterlesen</span>

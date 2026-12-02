@@ -66,8 +66,8 @@ export default function YouTubeEmbed({ videoId, title, poster, duration }: Props
 
             {/* Play-Fläche */}
             <span className="absolute inset-0 flex items-center justify-center">
-              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#00d4ff]/60 bg-background/70 backdrop-blur-sm transition-all group-hover:scale-110 group-hover:border-[#00d4ff] group-hover:bg-background/85">
-                <Play className="ml-0.5 h-6 w-6 text-[#00d4ff]" fill="currentColor" />
+              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-lab-cyan/60 bg-background/70 backdrop-blur-sm transition group-hover:scale-110 group-hover:border-lab-cyan group-hover:bg-background/85">
+                <Play className="ml-0.5 h-6 w-6 text-lab-cyan" fill="currentColor" />
               </span>
             </span>
 
@@ -95,7 +95,7 @@ export default function YouTubeEmbed({ videoId, title, poster, duration }: Props
             href={`https://www.youtube.com/watch?v=${videoId}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#00d4ff] underline decoration-[#00d4ff]/40 underline-offset-2 hover:decoration-[#00d4ff]"
+            className="text-lab-cyan underline decoration-lab-cyan/40 underline-offset-2 hover:decoration-lab-cyan"
           >
             Direkt auf YouTube ansehen
           </a>

@@ -1,3 +1,8 @@
+/* Hallmark · checked: 2026-12-02 · genre: editorial (inferred)
+ * fixed: 10a, 27, 48, 6a, 30a, 50, 22, 26b, 75, F3, F16 · contrast via muted-foreground · structural: printed, not rebuilt
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 2b · a two-stop ramp from --lab-cyan to --lab-cyan-deep, both tokens · the cyan and amber marks on the Lab heads are what the owner keeps for Schimmi Lab */
+
 /*
  * SCHIMMILAB – Design System
  * Philosophy: "Deep Space Lab" – Dark Sci-Fi / Cyberpunk Minimal
@@ -80,14 +85,14 @@
   --secondary-foreground: oklch(0.75 0.008 240);
 
   --muted: oklch(0.14 0.012 250);
-  --muted-foreground: oklch(0.55 0.012 240);
+  --muted-foreground: oklch(0.66 0.012 240);
 
   /* Warm Amber as accent */
   --accent: oklch(0.75 0.17 75);
   --accent-foreground: oklch(0.08 0.015 250);
 
   --destructive: oklch(0.65 0.22 25);
-  --destructive-foreground: oklch(0.98 0 0);
+  --destructive-foreground: oklch(0.98 0.005 240);
 
   --border: oklch(1 0 0 / 8%);
   --input: oklch(1 0 0 / 10%);
@@ -111,6 +116,10 @@
   /* Custom Lab Colors */
   --lab-cyan: #00d4ff;
   --lab-amber: #f59e0b;
+  --lab-cyan-deep: #0088cc;
+  --lab-signal: #34d399;
+  --lab-scan: oklch(0 0 0 / 3%);
+  --lab-amber-deep: #d97706;
   --lab-surface: oklch(0.12 0.015 250);
   --lab-surface-2: oklch(0.16 0.015 250);
 }
@@ -122,6 +131,25 @@
 
   html {
     scroll-behavior: smooth;
+  }
+
+  html, body {
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
+    color: var(--foreground);
+  }
+
+  a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    transition: none;
+  }
+
+  a:active, button:active, [role="button"]:active {
+    opacity: 0.85;
   }
 
   body {
@@ -136,6 +164,13 @@
     font-family: var(--font-display);
     font-weight: 700;
     letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   code, pre, .font-mono {
@@ -186,35 +221,35 @@
 
   /* Lab-specific utility classes */
   .lab-glow-cyan {
-    box-shadow: 0 0 20px oklch(0.78 0.18 195 / 30%), 0 0 40px oklch(0.78 0.18 195 / 10%);
+    box-shadow: 0 0 20px color-mix(in oklab, var(--primary) 30%, transparent), 0 0 40px color-mix(in oklab, var(--primary) 10%, transparent);
   }
 
   .lab-glow-amber {
-    box-shadow: 0 0 20px oklch(0.75 0.17 75 / 30%), 0 0 40px oklch(0.75 0.17 75 / 10%);
+    box-shadow: 0 0 20px color-mix(in oklab, var(--accent) 30%, transparent), 0 0 40px color-mix(in oklab, var(--accent) 10%, transparent);
   }
 
   .lab-border-cyan {
-    border: 1px solid oklch(0.78 0.18 195 / 40%);
+    border: 1px solid color-mix(in oklab, var(--primary) 40%, transparent);
   }
 
   .lab-border-amber {
-    border: 1px solid oklch(0.75 0.17 75 / 40%);
+    border: 1px solid color-mix(in oklab, var(--accent) 40%, transparent);
   }
 
   .lab-text-cyan {
-    color: #00d4ff;
+    color: var(--lab-cyan);
   }
 
   .lab-text-amber {
-    color: #f59e0b;
+    color: var(--lab-amber);
   }
 
   .lab-surface {
-    background: oklch(0.12 0.015 250);
+    background: var(--lab-surface);
   }
 
   .lab-surface-2 {
-    background: oklch(0.16 0.015 250);
+    background: var(--lab-surface-2);
   }
 
   /* Scan-line texture overlay */
@@ -226,8 +261,8 @@
       0deg,
       transparent,
       transparent 2px,
-      oklch(0 0 0 / 3%) 2px,
-      oklch(0 0 0 / 3%) 4px
+      var(--lab-scan) 2px,
+      var(--lab-scan) 4px
     );
     pointer-events: none;
     z-index: 1;
@@ -235,8 +270,8 @@
 
   /* Glowing border animation */
   @keyframes glow-pulse {
-    0%, 100% { box-shadow: 0 0 10px oklch(0.78 0.18 195 / 30%); }
-    50% { box-shadow: 0 0 25px oklch(0.78 0.18 195 / 60%), 0 0 50px oklch(0.78 0.18 195 / 20%); }
+    0%, 100% { box-shadow: 0 0 10px color-mix(in oklab, var(--primary) 30%, transparent); }
+    50% { box-shadow: 0 0 25px color-mix(in oklab, var(--primary) 60%, transparent), 0 0 50px color-mix(in oklab, var(--primary) 20%, transparent); }
   }
 
   .glow-pulse {
@@ -252,7 +287,7 @@
   .cursor-blink::after {
     content: '_';
     animation: blink 1s step-end infinite;
-    color: #00d4ff;
+    color: var(--lab-cyan);
   }
 
   /* Entrance animations */
@@ -307,16 +342,39 @@
 
   /* Gradient text utility */
   .text-gradient-cyan {
-    background: linear-gradient(135deg, #00d4ff, #0088cc);
+    background: linear-gradient(135deg, var(--lab-cyan), var(--lab-cyan-deep));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   .text-gradient-amber {
-    background: linear-gradient(135deg, #f59e0b, #d97706);
+    background: linear-gradient(135deg, var(--lab-amber), var(--lab-amber-deep));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+  }
+}
+
+/* Hallmark · reduced motion: nothing moves, everything is visible */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-slide-up,
+  .animate-slide-up-delay-1,
+  .animate-slide-up-delay-2,
+  .animate-slide-up-delay-3,
+  .animate-slide-up-delay-4 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

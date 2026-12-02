@@ -19,7 +19,7 @@ export default function Footer() {
             <Link href="/" className="flex items-center gap-3 group w-fit">
               <LabMark className="w-8 h-8" />
               <span className="text-base font-bold" style={{ fontFamily: "var(--font-display)" }}>
-                schimmi<span className="text-[#00d4ff]">lab</span>
+                schimmi<span className="text-lab-cyan">lab</span>
               </span>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs" style={{ fontFamily: "var(--font-body)" }}>
@@ -30,7 +30,7 @@ export default function Footer() {
                 href="https://github.com/Schimmilab"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 text-muted-foreground hover:text-[#00d4ff] transition-colors"
+                className="p-2 text-muted-foreground hover:text-lab-cyan transition-colors"
                 aria-label="GitHub"
               >
                 <Github className="w-4 h-4" />
@@ -56,7 +56,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-[#00d4ff] transition-colors"
+                    className="text-sm text-muted-foreground hover:text-lab-cyan transition-colors"
                     style={{ fontFamily: "var(--font-body)" }}
                   >
                     {link.label}
@@ -85,7 +85,7 @@ export default function Footer() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-[#00d4ff] transition-colors"
+                    className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-lab-cyan transition-colors"
                     style={{ fontFamily: "var(--font-body)" }}
                   >
                     {link.label}
@@ -106,7 +106,7 @@ export default function Footer() {
             </h4>
             <div className="space-y-2 text-xs text-muted-foreground" style={{ fontFamily: "var(--font-mono)" }}>
               <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_color-mix(in_oklab,var(--lab-signal)_80%,transparent)]" />
                 <span>Status: ONLINE</span>
               </div>
               <div className="flex items-center gap-2">
@@ -129,21 +129,21 @@ export default function Footer() {
           <div className="flex items-center gap-4">
             <Link
               href="/impressum"
-              className="text-xs text-muted-foreground hover:text-[#00d4ff] transition-colors"
+              className="text-xs text-muted-foreground hover:text-lab-cyan transition-colors"
               style={{ fontFamily: "var(--font-mono)" }}
             >
               Impressum
             </Link>
             <Link
               href="/datenschutz"
-              className="text-xs text-muted-foreground hover:text-[#00d4ff] transition-colors"
+              className="text-xs text-muted-foreground hover:text-lab-cyan transition-colors"
               style={{ fontFamily: "var(--font-mono)" }}
             >
               Datenschutz
             </Link>
           </div>
           <p className="text-xs text-muted-foreground" style={{ fontFamily: "var(--font-mono)" }}>
-            <span className="text-[#00d4ff]/60">// </span>
+            <span className="text-lab-cyan/60">// </span>
             Kein Marketing. Kein Influencer. Nur Experimente.
           </p>
         </div>

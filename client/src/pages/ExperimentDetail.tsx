@@ -41,7 +41,7 @@ export default function ExperimentDetail() {
           <h1 className="text-4xl font-bold mb-8" style={{ fontFamily: "var(--font-display)" }}>
             Dieses Experiment existiert nicht.
           </h1>
-          <Link href="/experimente" className="inline-flex items-center gap-2 text-[#00d4ff] hover:underline">
+          <Link href="/experimente" className="inline-flex items-center gap-2 text-lab-cyan hover:underline">
             <ArrowLeft className="w-4 h-4" />
             Zurück zu den Experimenten
           </Link>
@@ -80,9 +80,9 @@ export default function ExperimentDetail() {
         <div className="container">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-xs text-muted-foreground mb-8" style={{ fontFamily: "var(--font-mono)" }}>
-            <Link href="/" className="hover:text-[#00d4ff] transition-colors">Start</Link>
+            <Link href="/" className="hover:text-lab-cyan transition-colors">Start</Link>
             <ChevronRight className="w-3 h-3" />
-            <Link href="/experimente" className="hover:text-[#00d4ff] transition-colors">Experimente</Link>
+            <Link href="/experimente" className="hover:text-lab-cyan transition-colors">Experimente</Link>
             <ChevronRight className="w-3 h-3" />
             <span className="text-foreground">{experiment.id}</span>
           </nav>
@@ -90,7 +90,7 @@ export default function ExperimentDetail() {
           {/* Meta row */}
           <div className="flex flex-wrap items-center gap-4 mb-6">
             <span
-              className="text-xs text-[#00d4ff] uppercase tracking-wider"
+              className="text-xs text-lab-cyan uppercase tracking-wider"
               style={{ fontFamily: "var(--font-mono)" }}
             >
               {experiment.category}
@@ -152,12 +152,13 @@ export default function ExperimentDetail() {
           {experiment.images && experiment.images.length > 0 && (
             <div className={`mt-8 ${experiment.images.length > 1 ? "grid grid-cols-1 sm:grid-cols-2 gap-4" : ""}`}>
               {experiment.images.map((src, i) => (
-                <a key={i} href={src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden border border-border hover:border-[#00d4ff]/50 transition-colors">
+                <a key={i} href={src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden border border-border hover:border-lab-cyan/50 transition-colors">
                   <img
                     src={src}
                     alt={`${experiment.title} – Bild ${i + 1}`}
                     className="w-full h-auto object-cover"
-                    loading="lazy"
+                    loading={i === 0 ? "eager" : "lazy"}
+                    fetchPriority={i === 0 ? "high" : "auto"}
                   />
                 </a>
               ))}
@@ -210,7 +211,7 @@ export default function ExperimentDetail() {
             <aside className="space-y-6">
               {/* Navigation */}
               <div className="border border-border bg-card p-5 sticky top-24">
-                <p className="text-xs text-[#00d4ff] uppercase tracking-widest mb-4" style={{ fontFamily: "var(--font-mono)" }}>
+                <p className="text-xs text-lab-cyan uppercase tracking-widest mb-4" style={{ fontFamily: "var(--font-mono)" }}>
                   // Inhalt
                 </p>
                 <nav className="space-y-2">
@@ -230,7 +231,7 @@ export default function ExperimentDetail() {
                 <div className="mt-6 pt-6 border-t border-border">
                   <Link
                     href="/experimente"
-                    className="flex items-center gap-2 text-sm text-muted-foreground hover:text-[#00d4ff] transition-colors"
+                    className="flex items-center gap-2 text-sm text-muted-foreground hover:text-lab-cyan transition-colors"
                     style={{ fontFamily: "var(--font-body)" }}
                   >
                     <ArrowLeft className="w-4 h-4" />
@@ -247,7 +248,7 @@ export default function ExperimentDetail() {
       {others.length > 0 && (
         <section className="py-16 border-t border-border">
           <div className="container">
-            <p className="text-xs text-[#00d4ff] uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-xs text-lab-cyan uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
               // Weitere Experimente
             </p>
             <h2 className="text-2xl font-bold mb-8" style={{ fontFamily: "var(--font-display)" }}>
@@ -258,13 +259,13 @@ export default function ExperimentDetail() {
                 <Link
                   key={exp.id}
                   href={`/experimente/${exp.id}`}
-                  className="group border border-border bg-card hover:border-[#00d4ff]/50 transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,212,255,0.1)] p-5 flex flex-col gap-3"
+                  className="group border border-border bg-card hover:border-lab-cyan/50 transition duration-300 hover:shadow-[0_0_20px_color-mix(in_oklab,var(--lab-cyan)_10%,transparent)] p-5 flex flex-col gap-3"
                 >
-                  <p className="text-xs text-[#00d4ff]" style={{ fontFamily: "var(--font-mono)" }}>
+                  <p className="text-xs text-lab-cyan" style={{ fontFamily: "var(--font-mono)" }}>
                     {exp.category}
                   </p>
                   <h3
-                    className="font-semibold text-foreground group-hover:text-[#00d4ff] transition-colors leading-snug"
+                    className="font-semibold text-foreground group-hover:text-lab-cyan transition-colors leading-snug"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
                     {exp.title}
@@ -272,7 +273,7 @@ export default function ExperimentDetail() {
                   <p className="text-xs text-muted-foreground" style={{ fontFamily: "var(--font-body)" }}>
                     {exp.excerpt}
                   </p>
-                  <div className="flex items-center gap-1 text-xs text-[#00d4ff] mt-auto" style={{ fontFamily: "var(--font-mono)" }}>
+                  <div className="flex items-center gap-1 text-xs text-lab-cyan mt-auto" style={{ fontFamily: "var(--font-mono)" }}>
                     <FlaskConical className="w-3 h-3" />
                     Lesen
                     <ChevronRight className="w-3 h-3" />

@@ -43,7 +43,7 @@ export default function GedankenDetail() {
           </h1>
           <Link
             href="/gedankenraum"
-            className="inline-flex items-center gap-2 text-[#f59e0b] hover:underline"
+            className="inline-flex items-center gap-2 text-lab-amber hover:underline"
           >
             <ArrowLeft className="w-4 h-4" />
             Zurück zum Gedankenraum
@@ -73,13 +73,13 @@ export default function GedankenDetail() {
             className="flex items-center gap-2 text-xs text-muted-foreground mb-8"
             style={{ fontFamily: "var(--font-mono)" }}
           >
-            <Link href="/" className="hover:text-[#f59e0b] transition-colors">
+            <Link href="/" className="hover:text-lab-amber transition-colors">
               Start
             </Link>
             <ChevronRight className="w-3 h-3" />
             <Link
               href="/gedankenraum"
-              className="hover:text-[#f59e0b] transition-colors"
+              className="hover:text-lab-amber transition-colors"
             >
               Gedankenraum
             </Link>
@@ -126,7 +126,7 @@ export default function GedankenDetail() {
             {thought.tags.map((tag) => (
               <span
                 key={tag}
-                className="flex items-center gap-1 text-xs px-3 py-1 bg-[#f59e0b]/10 text-[#f59e0b] border border-[#f59e0b]/30"
+                className="flex items-center gap-1 text-xs px-3 py-1 bg-lab-amber/10 text-lab-amber border border-lab-amber/30"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
                 <Tag className="w-3 h-3" />
@@ -148,8 +148,8 @@ export default function GedankenDetail() {
                 <MarkdownContent content={thought.content} accentColor="#f59e0b" />
               ) : (
                 // Empty state: thought exists but has no content yet
-                <div className="border border-[#f59e0b]/20 bg-card p-8 text-center">
-                  <Brain className="w-10 h-10 text-[#f59e0b]/40 mx-auto mb-4" />
+                <div className="border border-lab-amber/20 bg-card p-8 text-center">
+                  <Brain className="w-10 h-10 text-lab-amber/40 mx-auto mb-4" />
                   <p
                     className="text-xs text-muted-foreground uppercase tracking-widest mb-3"
                     style={{ fontFamily: "var(--font-mono)" }}
@@ -172,18 +172,18 @@ export default function GedankenDetail() {
             <aside className="space-y-6">
               <div className="border border-border bg-card p-5 sticky top-24">
                 <p
-                  className="text-xs text-[#f59e0b] uppercase tracking-widest mb-4"
+                  className="text-xs text-lab-amber uppercase tracking-widest mb-4"
                   style={{ fontFamily: "var(--font-mono)" }}
                 >
                   // Info
                 </p>
                 <div className="space-y-3 text-sm text-muted-foreground">
                   <div className="flex items-center gap-2" style={{ fontFamily: "var(--font-mono)" }}>
-                    <Calendar className="w-3.5 h-3.5 text-[#f59e0b]" />
+                    <Calendar className="w-3.5 h-3.5 text-lab-amber" />
                     <span>{thought.date}</span>
                   </div>
                   <div className="flex items-center gap-2" style={{ fontFamily: "var(--font-mono)" }}>
-                    <Clock className="w-3.5 h-3.5 text-[#f59e0b]" />
+                    <Clock className="w-3.5 h-3.5 text-lab-amber" />
                     <span>{thought.readTime} min Lesezeit</span>
                   </div>
                 </div>
@@ -191,7 +191,7 @@ export default function GedankenDetail() {
                 {thought.tags.length > 0 && (
                   <div className="mt-5 pt-5 border-t border-border">
                     <p
-                      className="text-xs text-[#f59e0b] uppercase tracking-widest mb-3"
+                      className="text-xs text-lab-amber uppercase tracking-widest mb-3"
                       style={{ fontFamily: "var(--font-mono)" }}
                     >
                       // Tags
@@ -213,7 +213,7 @@ export default function GedankenDetail() {
                 <div className="mt-6 pt-6 border-t border-border">
                   <Link
                     href="/gedankenraum"
-                    className="flex items-center gap-2 text-sm text-muted-foreground hover:text-[#f59e0b] transition-colors"
+                    className="flex items-center gap-2 text-sm text-muted-foreground hover:text-lab-amber transition-colors"
                     style={{ fontFamily: "var(--font-body)" }}
                   >
                     <ArrowLeft className="w-4 h-4" />
@@ -231,7 +231,7 @@ export default function GedankenDetail() {
         <section className="py-16 border-t border-border">
           <div className="container">
             <p
-              className="text-xs text-[#f59e0b] uppercase tracking-widest mb-3"
+              className="text-xs text-lab-amber uppercase tracking-widest mb-3"
               style={{ fontFamily: "var(--font-mono)" }}
             >
               // Weitere Gedanken
@@ -247,7 +247,7 @@ export default function GedankenDetail() {
                 <Link
                   key={t.id}
                   href={`/gedankenraum/${t.id}`}
-                  className="group border border-border bg-card hover:border-[#f59e0b]/50 transition-all duration-300 hover:shadow-[0_0_20px_rgba(245,158,11,0.1)] p-5 flex flex-col gap-3"
+                  className="group border border-border bg-card hover:border-lab-amber/50 transition duration-300 hover:shadow-[0_0_20px_color-mix(in_oklab,var(--lab-amber)_10%,transparent)] p-5 flex flex-col gap-3"
                 >
                   <div
                     className="flex items-center gap-2 text-xs text-muted-foreground"
@@ -257,7 +257,7 @@ export default function GedankenDetail() {
                     {t.date}
                   </div>
                   <h3
-                    className="font-semibold text-foreground group-hover:text-[#f59e0b] transition-colors leading-snug"
+                    className="font-semibold text-foreground group-hover:text-lab-amber transition-colors leading-snug"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
                     {t.title}
@@ -269,7 +269,7 @@ export default function GedankenDetail() {
                     {t.excerpt}
                   </p>
                   <div
-                    className="flex items-center gap-1 text-xs text-[#f59e0b] mt-auto"
+                    className="flex items-center gap-1 text-xs text-lab-amber mt-auto"
                     style={{ fontFamily: "var(--font-mono)" }}
                   >
                     <Brain className="w-3 h-3" />

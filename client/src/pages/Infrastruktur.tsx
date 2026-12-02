@@ -134,13 +134,13 @@ export default function Infrastruktur() {
         <div className="absolute inset-0 bg-background/85" />
         <div className="absolute inset-0 hex-pattern opacity-20" />
         <div className="relative z-10 container">
-          <p className="text-xs text-[#00d4ff] uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
+          <p className="text-xs text-lab-cyan uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
             // 02 — Infrastruktur
           </p>
           <h1 className="text-4xl md:text-6xl font-bold mb-4" style={{ fontFamily: "var(--font-display)" }}>
             Viele reden.
             <br />
-            <span className="text-[#00d4ff]">Ich dokumentiere.</span>
+            <span className="text-lab-cyan">Ich dokumentiere.</span>
           </h1>
           <p className="text-muted-foreground max-w-xl leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>
             Architekturdiagramme, Docker Compose Files, Security-Überlegungen und Kostenvergleiche.
@@ -152,7 +152,7 @@ export default function Infrastruktur() {
       {/* Architecture Layers */}
       <section className="py-16 border-b border-border">
         <div className="container">
-          <p className="text-xs text-[#00d4ff] uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
+          <p className="text-xs text-lab-cyan uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
             // Architektur-Übersicht
           </p>
           <h2 className="text-2xl md:text-3xl font-bold mb-10" style={{ fontFamily: "var(--font-display)" }}>
@@ -163,7 +163,7 @@ export default function Infrastruktur() {
             {architectureLayers.map((layer, i) => (
               <div
                 key={layer.layer}
-                className="border border-border bg-card p-4 flex items-start gap-4 hover:border-[#00d4ff]/30 transition-colors"
+                className="border border-border bg-card p-4 flex items-start gap-4 hover:border-lab-cyan/30 transition-colors"
                 style={{ animationDelay: `${i * 80}ms` }}
               >
                 <div className="flex-shrink-0 w-32">
@@ -195,7 +195,7 @@ export default function Infrastruktur() {
       {infraItems.length > 0 && (
         <section className="py-16 border-b border-border">
           <div className="container">
-            <p className="text-xs text-[#00d4ff] uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
+            <p className="text-xs text-lab-cyan uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
               // Dokumentierte Dienste
             </p>
             <h2 className="text-2xl md:text-3xl font-bold mb-2" style={{ fontFamily: "var(--font-display)" }}>
@@ -223,10 +223,10 @@ export default function Infrastruktur() {
                 return (
                   <article
                     key={item.id}
-                    className={`border transition-all duration-300 overflow-hidden bg-card ${
+                    className={`border transition duration-300 overflow-hidden bg-card ${
                       isExpanded
-                        ? "border-[#00d4ff]/50 shadow-[0_0_30px_rgba(0,212,255,0.08)]"
-                        : "border-border hover:border-[#00d4ff]/30"
+                        ? "border-lab-cyan/50 shadow-[0_0_30px_color-mix(in_oklab,var(--lab-cyan)_8%,transparent)]"
+                        : "border-border hover:border-lab-cyan/30"
                     }`}
                     style={{ animationDelay: `${i * 50}ms` }}
                   >
@@ -237,7 +237,7 @@ export default function Infrastruktur() {
                     >
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-3 mb-2">
-                          <span className="text-xs text-[#00d4ff]" style={{ fontFamily: "var(--font-mono)" }}>
+                          <span className="text-xs text-lab-cyan" style={{ fontFamily: "var(--font-mono)" }}>
                             {item.category}
                           </span>
                           <span className="text-xs text-muted-foreground flex items-center gap-1" style={{ fontFamily: "var(--font-mono)" }}>
@@ -263,7 +263,7 @@ export default function Infrastruktur() {
                       </div>
                       <ChevronRight
                         className={`w-4 h-4 text-muted-foreground flex-shrink-0 mt-1 transition-transform duration-300 ${
-                          isExpanded ? "rotate-90 text-[#00d4ff]" : ""
+                          isExpanded ? "rotate-90 text-lab-cyan" : ""
                         }`}
                       />
                     </button>
@@ -315,7 +315,7 @@ export default function Infrastruktur() {
       {/* Tech Stack Details */}
       <section className="py-16 border-b border-border">
         <div className="container">
-          <p className="text-xs text-[#00d4ff] uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
+          <p className="text-xs text-lab-cyan uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
             // Tech Stack
           </p>
           <h2 className="text-2xl md:text-3xl font-bold mb-10" style={{ fontFamily: "var(--font-display)" }}>
@@ -349,7 +349,7 @@ export default function Infrastruktur() {
                         className={`text-xs flex-shrink-0 px-1.5 py-0.5 ${
                           item.cost === "Free" || item.cost === "Free Tier"
                             ? "text-emerald-400 bg-emerald-400/10"
-                            : "text-[#f59e0b] bg-[#f59e0b]/10"
+                            : "text-lab-amber bg-lab-amber/10"
                         }`}
                         style={{ fontFamily: "var(--font-mono)" }}
                       >
@@ -369,7 +369,7 @@ export default function Infrastruktur() {
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
             <div>
-              <p className="text-xs text-[#f59e0b] uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
+              <p className="text-xs text-lab-amber uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
                 // Code-Beispiel
               </p>
               <h2 className="text-2xl md:text-3xl font-bold mb-4" style={{ fontFamily: "var(--font-display)" }}>
@@ -382,22 +382,22 @@ export default function Infrastruktur() {
               </p>
               <div className="space-y-3 text-sm text-muted-foreground" style={{ fontFamily: "var(--font-body)" }}>
                 <div className="flex items-start gap-2">
-                  <ChevronRight className="w-4 h-4 text-[#00d4ff] flex-shrink-0 mt-0.5" />
+                  <ChevronRight className="w-4 h-4 text-lab-cyan flex-shrink-0 mt-0.5" />
                   <span>Automatische TLS-Zertifikate für alle Services</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <ChevronRight className="w-4 h-4 text-[#00d4ff] flex-shrink-0 mt-0.5" />
+                  <ChevronRight className="w-4 h-4 text-lab-cyan flex-shrink-0 mt-0.5" />
                   <span>Docker-Socket Read-Only gemountet (Security)</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <ChevronRight className="w-4 h-4 text-[#00d4ff] flex-shrink-0 mt-0.5" />
+                  <ChevronRight className="w-4 h-4 text-lab-cyan flex-shrink-0 mt-0.5" />
                   <span>Neuer Service = nur Labels hinzufügen</span>
                 </div>
               </div>
             </div>
 
             <div className="relative">
-              <div className="border border-[#00d4ff]/30 bg-card overflow-hidden">
+              <div className="border border-lab-cyan/30 bg-card overflow-hidden">
                 {/* Code header */}
                 <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-secondary/50">
                   <div className="flex gap-1.5">
@@ -424,7 +424,7 @@ export default function Infrastruktur() {
       {/* Cost Overview */}
       <section className="py-16">
         <div className="container">
-          <p className="text-xs text-[#f59e0b] uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
+          <p className="text-xs text-lab-amber uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
             // Kostenübersicht
           </p>
           <h2 className="text-2xl md:text-3xl font-bold mb-10" style={{ fontFamily: "var(--font-display)" }}>

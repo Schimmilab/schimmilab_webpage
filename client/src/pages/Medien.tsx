@@ -29,13 +29,13 @@ export default function Medien() {
         <div className="absolute inset-0 bg-background/85" />
         <div className="absolute inset-0 hex-pattern opacity-20" />
         <div className="relative z-10 container">
-          <p className="text-xs text-[#00d4ff] uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
+          <p className="text-xs text-lab-cyan uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
             // 04 — Medien
           </p>
           <h1 className="text-4xl md:text-6xl font-bold mb-4" style={{ fontFamily: "var(--font-display)" }}>
             Schimmilab
             <br />
-            <span className="text-[#00d4ff]">in Bewegung.</span>
+            <span className="text-lab-cyan">in Bewegung.</span>
           </h1>
           <p className="text-muted-foreground max-w-xl leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>
             Videos, Podcasts und KI-Projekte. Die technische Schwester von Arcanara —
@@ -47,7 +47,7 @@ export default function Medien() {
       {/* Aktuell — Videos */}
       <section className="py-16">
         <div className="container">
-          <p className="text-xs text-[#00d4ff] uppercase tracking-widest mb-8" style={{ fontFamily: "var(--font-mono)" }}>
+          <p className="text-xs text-lab-cyan uppercase tracking-widest mb-8" style={{ fontFamily: "var(--font-mono)" }}>
             // Aktuell
           </p>
 
@@ -60,7 +60,7 @@ export default function Medien() {
             />
 
             <div className="flex flex-col gap-4">
-              <p className="text-xs text-[#f59e0b] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+              <p className="text-xs text-lab-amber uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
                 // Der Kanal startet
               </p>
               <h2 className="text-2xl md:text-3xl font-bold leading-tight" style={{ fontFamily: "var(--font-display)" }}>
@@ -82,7 +82,7 @@ export default function Medien() {
                 href="https://www.youtube.com/@schimmilab"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-xs text-[#00d4ff] hover:text-[#00d4ff]/80 transition-colors mt-auto"
+                className="flex items-center gap-2 text-xs text-lab-cyan hover:text-lab-cyan/80 transition-colors mt-auto"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
                 <Youtube className="w-3 h-3" />
@@ -96,17 +96,17 @@ export default function Medien() {
       {/* Coming Soon Cards */}
       <section className="py-16">
         <div className="container">
-          <p className="text-xs text-[#00d4ff] uppercase tracking-widest mb-8" style={{ fontFamily: "var(--font-mono)" }}>
+          <p className="text-xs text-lab-cyan uppercase tracking-widest mb-8" style={{ fontFamily: "var(--font-mono)" }}>
             // In Vorbereitung
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Podcasts */}
             <div className="border border-border bg-card p-8 flex flex-col items-center text-center gap-4">
-              <div className="w-12 h-12 rounded border border-[#f59e0b]/30 flex items-center justify-center bg-[#f59e0b]/5">
-                <Mic className="w-5 h-5 text-[#f59e0b]/50" />
+              <div className="w-12 h-12 rounded border border-lab-amber/30 flex items-center justify-center bg-lab-amber/5">
+                <Mic className="w-5 h-5 text-lab-amber/50" />
               </div>
               <div>
-                <p className="text-xs text-[#f59e0b] uppercase tracking-widest mb-2" style={{ fontFamily: "var(--font-mono)" }}>
+                <p className="text-xs text-lab-amber uppercase tracking-widest mb-2" style={{ fontFamily: "var(--font-mono)" }}>
                   // Podcasts
                 </p>
                 <p className="text-sm text-muted-foreground" style={{ fontFamily: "var(--font-body)" }}>
@@ -117,11 +117,11 @@ export default function Medien() {
 
             {/* KI-Projekte */}
             <div className="border border-border bg-card p-8 flex flex-col items-center text-center gap-4">
-              <div className="w-12 h-12 rounded border border-[#00d4ff]/30 flex items-center justify-center bg-[#00d4ff]/5">
-                <Cpu className="w-5 h-5 text-[#00d4ff]/50" />
+              <div className="w-12 h-12 rounded border border-lab-cyan/30 flex items-center justify-center bg-lab-cyan/5">
+                <Cpu className="w-5 h-5 text-lab-cyan/50" />
               </div>
               <div>
-                <p className="text-xs text-[#00d4ff] uppercase tracking-widest mb-2" style={{ fontFamily: "var(--font-mono)" }}>
+                <p className="text-xs text-lab-cyan uppercase tracking-widest mb-2" style={{ fontFamily: "var(--font-mono)" }}>
                   // KI-Projekte
                 </p>
                 <p className="text-sm text-muted-foreground" style={{ fontFamily: "var(--font-body)" }}>
@@ -136,14 +136,14 @@ export default function Medien() {
       {/* Partner-Projekte */}
       <section className="py-16 border-t border-border">
         <div className="container">
-          <p className="text-xs text-[#f59e0b] uppercase tracking-widest mb-8" style={{ fontFamily: "var(--font-mono)" }}>
+          <p className="text-xs text-lab-amber uppercase tracking-widest mb-8" style={{ fontFamily: "var(--font-mono)" }}>
             // Partner-Projekte
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
             {/* Arcanara */}
-            <div className="border border-[#f59e0b]/30 bg-card p-6 flex flex-col gap-4 hover:border-[#f59e0b]/60 transition-all duration-300 hover:shadow-[0_0_20px_rgba(245,158,11,0.08)]">
-              <p className="text-xs text-[#f59e0b] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <div className="border border-lab-amber/30 bg-card p-6 flex flex-col gap-4 hover:border-lab-amber/60 transition duration-300 hover:shadow-[0_0_20px_color-mix(in_oklab,var(--lab-amber)_8%,transparent)]">
+              <p className="text-xs text-lab-amber uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
                 // Philosophie & Reflexion
               </p>
               <div>
@@ -158,7 +158,7 @@ export default function Medien() {
                 href="https://arcanara.de"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-xs text-[#f59e0b] hover:text-[#f59e0b]/80 transition-colors mt-auto"
+                className="flex items-center gap-2 text-xs text-lab-amber hover:text-lab-amber/80 transition-colors mt-auto"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
                 <ExternalLink className="w-3 h-3" />
@@ -167,8 +167,8 @@ export default function Medien() {
             </div>
 
             {/* HFR1 */}
-            <div className="border border-[#00d4ff]/30 bg-card p-6 flex flex-col gap-4 hover:border-[#00d4ff]/60 transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,212,255,0.08)]">
-              <p className="text-xs text-[#00d4ff] uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
+            <div className="border border-lab-cyan/30 bg-card p-6 flex flex-col gap-4 hover:border-lab-cyan/60 transition duration-300 hover:shadow-[0_0_20px_color-mix(in_oklab,var(--lab-cyan)_8%,transparent)]">
+              <p className="text-xs text-lab-cyan uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
                 // Radio & Audio
               </p>
               <div>
@@ -183,7 +183,7 @@ export default function Medien() {
                 href="https://hfr1.de"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-xs text-[#00d4ff] hover:text-[#00d4ff]/80 transition-colors mt-auto"
+                className="flex items-center gap-2 text-xs text-lab-cyan hover:text-lab-cyan/80 transition-colors mt-auto"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
                 <ExternalLink className="w-3 h-3" />
@@ -192,7 +192,7 @@ export default function Medien() {
             </div>
 
             {/* Inditritium */}
-            <div className="border border-border bg-card p-6 flex flex-col gap-4 hover:border-[#f59e0b]/30 transition-all duration-300 hover:shadow-[0_0_20px_rgba(245,158,11,0.05)]">
+            <div className="border border-border bg-card p-6 flex flex-col gap-4 hover:border-lab-amber/30 transition duration-300 hover:shadow-[0_0_20px_color-mix(in_oklab,var(--lab-amber)_5%,transparent)]">
               <p className="text-xs text-muted-foreground uppercase tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>
                 // Der Raum dazwischen
               </p>
@@ -208,7 +208,7 @@ export default function Medien() {
                 href="https://inditritium.de"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-xs text-muted-foreground hover:text-[#f59e0b] transition-colors mt-auto"
+                className="flex items-center gap-2 text-xs text-muted-foreground hover:text-lab-amber transition-colors mt-auto"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
                 <ExternalLink className="w-3 h-3" />

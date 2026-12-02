@@ -49,13 +49,13 @@ export default function Experimente() {
         <div className="absolute inset-0 bg-background/85" />
         <div className="absolute inset-0 hex-pattern opacity-20" />
         <div className="relative z-10 container">
-          <p className="text-xs text-[#00d4ff] uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
+          <p className="text-xs text-lab-cyan uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
             // 01 — Experimente
           </p>
           <h1 className="text-4xl md:text-6xl font-bold mb-4" style={{ fontFamily: "var(--font-display)" }}>
             Das Labor
             <br />
-            <span className="text-[#00d4ff]">ist offen.</span>
+            <span className="text-lab-cyan">ist offen.</span>
           </h1>
           <p className="text-muted-foreground max-w-xl leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>
             Nicht nur "so geht's", sondern: Problem → Hypothese → Umsetzung → Ergebnis → Learnings.
@@ -77,10 +77,10 @@ export default function Experimente() {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`flex-shrink-0 px-4 py-1.5 text-xs transition-all duration-200 ${
+                className={`flex-shrink-0 px-4 py-1.5 text-xs transition duration-200 ${
                   activeCategory === cat
-                    ? "bg-[#00d4ff] text-background font-semibold"
-                    : "border border-border text-muted-foreground hover:text-foreground hover:border-[#00d4ff]/40"
+                    ? "bg-lab-cyan text-background font-semibold"
+                    : "border border-border text-muted-foreground hover:text-foreground hover:border-lab-cyan/40"
                 }`}
                 style={{ fontFamily: "var(--font-mono)" }}
               >
@@ -99,7 +99,7 @@ export default function Experimente() {
         <div className="container">
           {experiments.length === 0 ? (
             <div className="text-center py-24">
-              <FlaskConical className="w-12 h-12 text-[#00d4ff]/30 mx-auto mb-4" />
+              <FlaskConical className="w-12 h-12 text-lab-cyan/30 mx-auto mb-4" />
               <p className="text-xs text-muted-foreground uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-mono)" }}>
                 // Noch keine Experimente synchronisiert
               </p>
@@ -116,10 +116,10 @@ export default function Experimente() {
                 return (
                   <article
                     key={exp.id}
-                    className={`border transition-all duration-300 overflow-hidden ${
+                    className={`border transition duration-300 overflow-hidden ${
                       isExpanded
-                        ? "border-[#00d4ff]/50 shadow-[0_0_30px_rgba(0,212,255,0.08)]"
-                        : "border-border hover:border-[#00d4ff]/30"
+                        ? "border-lab-cyan/50 shadow-[0_0_30px_color-mix(in_oklab,var(--lab-cyan)_8%,transparent)]"
+                        : "border-border hover:border-lab-cyan/30"
                     } bg-card`}
                     style={{ animationDelay: `${i * 50}ms` }}
                   >
@@ -130,7 +130,7 @@ export default function Experimente() {
                     >
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-3 mb-2">
-                          <span className="text-xs text-[#00d4ff]" style={{ fontFamily: "var(--font-mono)" }}>
+                          <span className="text-xs text-lab-cyan" style={{ fontFamily: "var(--font-mono)" }}>
                             {exp.category}
                           </span>
                           <span className="text-xs text-muted-foreground flex items-center gap-1" style={{ fontFamily: "var(--font-mono)" }}>
@@ -156,7 +156,7 @@ export default function Experimente() {
                       </div>
                       <ChevronRight
                         className={`w-4 h-4 text-muted-foreground flex-shrink-0 mt-1 transition-transform duration-300 ${
-                          isExpanded ? "rotate-90 text-[#00d4ff]" : ""
+                          isExpanded ? "rotate-90 text-lab-cyan" : ""
                         }`}
                       />
                     </button>
@@ -167,9 +167,9 @@ export default function Experimente() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
                           {[
                             { label: "Problem",   content: exp.problem,   color: "text-red-400" },
-                            { label: "Hypothese", content: exp.hypothese, color: "text-[#f59e0b]" },
+                            { label: "Hypothese", content: exp.hypothese, color: "text-lab-amber" },
                             { label: "Ergebnis",  content: exp.ergebnis,  color: "text-emerald-400" },
-                            { label: "Learnings", content: exp.learnings, color: "text-[#00d4ff]" },
+                            { label: "Learnings", content: exp.learnings, color: "text-lab-cyan" },
                           ].filter((s) => s.content?.trim()).map((section) => (
                             <div key={section.label}>
                               <p
@@ -203,7 +203,7 @@ export default function Experimente() {
                         <div className="mt-6 pt-4 border-t border-border">
                           <Link
                             href={`/experimente/${exp.id}`}
-                            className="inline-flex items-center gap-2 px-4 py-2 bg-[#00d4ff]/10 border border-[#00d4ff]/30 text-[#00d4ff] text-xs hover:bg-[#00d4ff]/20 transition-all duration-200"
+                            className="inline-flex items-center gap-2 px-4 py-2 bg-lab-cyan/10 border border-lab-cyan/30 text-lab-cyan text-xs hover:bg-lab-cyan/20 transition duration-200"
                             style={{ fontFamily: "var(--font-mono)" }}
                           >
                             Vollständig lesen
