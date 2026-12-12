@@ -166,7 +166,7 @@ export default function Gedankenraum() {
                 {/* Link to detail page if not a fallback */}
                 {!featured.isFallback ? (
                   <Link
-                    href={`/gedankenraum/${featured.id}`}
+                    href={`/gedankenraum/${featured.id}/`}
                     className="inline-flex items-center gap-2 px-5 py-2.5 bg-lab-amber text-background text-sm font-semibold hover:bg-lab-amber/90 transition duration-200"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
@@ -234,7 +234,7 @@ export default function Gedankenraum() {
                 !article.isFallback ? (
                   <Link
                     key={article.id}
-                    href={`/gedankenraum/${article.id}`}
+                    href={`/gedankenraum/${article.id}/`}
                     className="group border border-border bg-card hover:border-lab-amber/40 transition duration-300 p-6 flex flex-col gap-4"
                     style={{ animationDelay: `${i * 80}ms` }}
                   >

@@ -199,19 +199,21 @@ export default function Experimente() {
                           ))}
                         </div>
 
-                        {/* Link to full detail page */}
-                        <div className="mt-6 pt-4 border-t border-border">
-                          <Link
-                            href={`/experimente/${exp.id}`}
-                            className="inline-flex items-center gap-2 px-4 py-2 bg-lab-cyan/10 border border-lab-cyan/30 text-lab-cyan text-xs hover:bg-lab-cyan/20 transition duration-200"
-                            style={{ fontFamily: "var(--font-mono)" }}
-                          >
-                            Vollständig lesen
-                            <ArrowRight className="w-3 h-3" />
-                          </Link>
-                        </div>
                       </div>
                     )}
+
+                    {/* Link to full detail page: always rendered, so the article is a real link for readers and crawlers
+                        even while the card is collapsed (Search Console 12.12.2026: no internal links to any article). */}
+                    <div className="px-6 pb-6">
+                      <Link
+                        href={`/experimente/${exp.id}/`}
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-lab-cyan/10 border border-lab-cyan/30 text-lab-cyan text-xs hover:bg-lab-cyan/20 transition duration-200"
+                        style={{ fontFamily: "var(--font-mono)" }}
+                      >
+                        Vollständig lesen
+                        <ArrowRight className="w-3 h-3" />
+                      </Link>
+                    </div>
                   </article>
                 );
               })}

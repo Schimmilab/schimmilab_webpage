@@ -42,7 +42,7 @@ export default function GedankenDetail() {
             Dieser Gedanke existiert nicht.
           </h1>
           <Link
-            href="/gedankenraum"
+            href="/gedankenraum/"
             className="inline-flex items-center gap-2 text-lab-amber hover:underline"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -78,7 +78,7 @@ export default function GedankenDetail() {
             </Link>
             <ChevronRight className="w-3 h-3" />
             <Link
-              href="/gedankenraum"
+              href="/gedankenraum/"
               className="hover:text-lab-amber transition-colors"
             >
               Gedankenraum
@@ -212,7 +212,7 @@ export default function GedankenDetail() {
 
                 <div className="mt-6 pt-6 border-t border-border">
                   <Link
-                    href="/gedankenraum"
+                    href="/gedankenraum/"
                     className="flex items-center gap-2 text-sm text-muted-foreground hover:text-lab-amber transition-colors"
                     style={{ fontFamily: "var(--font-body)" }}
                   >
@@ -246,7 +246,7 @@ export default function GedankenDetail() {
               {others.map((t) => (
                 <Link
                   key={t.id}
-                  href={`/gedankenraum/${t.id}`}
+                  href={`/gedankenraum/${t.id}/`}
                   className="group border border-border bg-card hover:border-lab-amber/50 transition duration-300 hover:shadow-[0_0_20px_color-mix(in_oklab,var(--lab-amber)_10%,transparent)] p-5 flex flex-col gap-3"
                 >
                   <div

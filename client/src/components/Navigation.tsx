@@ -11,11 +11,14 @@ import LabMark from "./LabMark";
 
 const navLinks = [
   { href: "/", label: "Start", prefix: "00" },
-  { href: "/experimente", label: "Experimente", prefix: "01" },
-  { href: "/infrastruktur", label: "Infrastruktur", prefix: "02" },
-  { href: "/gedankenraum", label: "Gedankenraum", prefix: "03" },
-  { href: "/medien", label: "Medien", prefix: "04" },
+  { href: "/experimente/", label: "Experimente", prefix: "01" },
+  { href: "/infrastruktur/", label: "Infrastruktur", prefix: "02" },
+  { href: "/gedankenraum/", label: "Gedankenraum", prefix: "03" },
+  { href: "/medien/", label: "Medien", prefix: "04" },
 ];
+
+/** "/experimente" and "/experimente/" are the same page; compare without the trailing slash. */
+const samePath = (a: string, b: string) => (a.replace(/\/+$/, "") || "/") === (b.replace(/\/+$/, "") || "/");
 
 export default function Navigation() {
   const [location] = useLocation();
@@ -74,7 +77,7 @@ export default function Navigation() {
           {/* Desktop Navigation */}
           <ul className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
-              const isActive = location === link.href;
+              const isActive = samePath(location, link.href);
               return (
                 <li key={link.href}>
                   <Link
@@ -124,7 +127,7 @@ export default function Navigation() {
         <div className="md:hidden bg-background/95 backdrop-blur-md border-b border-border">
           <ul className="container py-4 flex flex-col gap-1">
             {navLinks.map((link) => {
-              const isActive = location === link.href;
+              const isActive = samePath(location, link.href);
               return (
                 <li key={link.href}>
                   <Link

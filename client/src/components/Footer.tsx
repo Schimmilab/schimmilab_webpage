@@ -48,10 +48,10 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2">
               {[
-                { href: "/experimente", label: "Experimente" },
-                { href: "/infrastruktur", label: "Infrastruktur" },
-                { href: "/gedankenraum", label: "Gedankenraum" },
-                { href: "/medien", label: "Medien" },
+                { href: "/experimente/", label: "Experimente" },
+                { href: "/infrastruktur/", label: "Infrastruktur" },
+                { href: "/gedankenraum/", label: "Gedankenraum" },
+                { href: "/medien/", label: "Medien" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link
@@ -128,14 +128,14 @@ export default function Footer() {
           </p>
           <div className="flex items-center gap-4">
             <Link
-              href="/impressum"
+              href="/impressum/"
               className="text-xs text-muted-foreground hover:text-lab-cyan transition-colors"
               style={{ fontFamily: "var(--font-mono)" }}
             >
               Impressum
             </Link>
             <Link
-              href="/datenschutz"
+              href="/datenschutz/"
               className="text-xs text-muted-foreground hover:text-lab-cyan transition-colors"
               style={{ fontFamily: "var(--font-mono)" }}
             >
