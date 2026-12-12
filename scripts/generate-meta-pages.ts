@@ -44,7 +44,8 @@ function patchHtml(
   h1: string,
   routePath: string,
   ogType: "website" | "article" = "website",
-  notice?: string
+  notice?: string,
+  links?: { heading: string; items: { href: string; title: string }[] }[]
 ): string {
   // Inject static skeleton inside #root so crawlers without JS see:
   // - a skip link  → fixes a11y/skip-link
@@ -60,7 +61,14 @@ function patchHtml(
     `<a href="/infrastruktur/">Infrastruktur</a><a href="/gedankenraum/">Gedankenraum</a>` +
     `<a href="/medien/">Medien</a><a href="/impressum/">Impressum</a>` +
     `<a href="/datenschutz/">Datenschutz</a></nav>`;
-  const skeleton = `<div id="root"><a href="#main-content" style="position:absolute;left:-9999px;top:0">Zum Inhalt springen</a>${nav}<main id="main-content"><h1>${escapeHtml(h1)}</h1><p>${escapeHtml(description)}</p>${notice ? `<aside role="note"><p>${escapeHtml(notice)}</p></aside>` : ""}</main></div>`;
+  // Overview pages list their articles as real links (Search Console 12.12.2026: the rendered cards were buttons
+  // and the static HTML linked to no article at all, so Google found articles only through the sitemap).
+  const lists = (links ?? [])
+    .filter((l) => l.items.length > 0)
+    .map((l) => `<section><h2>${escapeHtml(l.heading)}</h2><ul>${l.items
+      .map((i) => `<li><a href="${escapeAttr(i.href)}">${escapeHtml(i.title)}</a></li>`).join("")}</ul></section>`)
+    .join("");
+  const skeleton = `<div id="root"><a href="#main-content" style="position:absolute;left:-9999px;top:0">Zum Inhalt springen</a>${nav}<main id="main-content"><h1>${escapeHtml(h1)}</h1><p>${escapeHtml(description)}</p>${notice ? `<aside role="note"><p>${escapeHtml(notice)}</p></aside>` : ""}${lists}</main></div>`;
   const url = canonicalUrl(routePath);
   const t = escapeAttr(title);
   const d = escapeAttr(description);
@@ -239,6 +247,16 @@ const STATIC_ROUTES: StaticRoute[] = [
 const index = readIndex();
 console.log("Generating per-route HTML with patched meta tags...");
 
+const experiments = parseDataFile(join(ROOT, "client/src/data/experiments.ts"));
+const thoughts = parseDataFile(join(ROOT, "client/src/data/thoughts.ts"));
+// Same trailing-slash form as canonical and sitemap, so these links never hit the 301.
+const experimentLinks = experiments.map((e) => ({ href: `/experimente/${e.id}/`, title: e.title }));
+const thoughtLinks = thoughts.map((t) => ({ href: `/gedankenraum/${t.id}/`, title: t.title }));
+const ROUTE_LINKS: Record<string, { heading: string; items: { href: string; title: string }[] }[]> = {
+  "/experimente": [{ heading: "Alle Experimente", items: experimentLinks }],
+  "/gedankenraum": [{ heading: "Alle Artikel", items: thoughtLinks }],
+};
+
 // Homepage: patch the root index.html in place so crawlers and social
 // scrapers see an <h1>, a <main> landmark and visible copy without running JS.
 const homeHtml = patchHtml(
@@ -246,20 +264,20 @@ const homeHtml = patchHtml(
   "Schimmilab – Experimente zwischen Code, KI und Erkenntnis",
   "Schimmilab ist ein offenes Labor für DevOps, KI, Self-Hosting, Bastelprojekte und Bewusstseins-Experimente. Dokumentierte Neugier von Schimmi.",
   "Schimmilab – Experimente zwischen Code, KI und Erkenntnis",
-  "/"
+  "/",
+  "website",
+  undefined,
+  [{ heading: "Experimente", items: experimentLinks }, { heading: "Gedankenraum", items: thoughtLinks }]
 );
 writeFileSync(join(DIST, "index.html"), homeHtml, "utf-8");
 console.log("  ✓ / (homepage)");
 
 for (const route of STATIC_ROUTES) {
-  const html = patchHtml(index, route.title, route.description, route.h1, route.path);
+  const html = patchHtml(index, route.title, route.description, route.h1, route.path, "website", undefined, ROUTE_LINKS[route.path]);
   writeRoute(route.path, html);
 }
 
 // Dynamic experiment routes
-const experiments = parseDataFile(
-  join(ROOT, "client/src/data/experiments.ts")
-);
 
 // Health notices (client/src/data/disclaimers.ts, plain-text parse like the data files).
 const disclaimerSrc = readFileSync(join(ROOT, "client/src/data/disclaimers.ts"), "utf-8");
@@ -277,7 +295,6 @@ for (const exp of experiments) {
 }
 
 // Dynamic thought routes
-const thoughts = parseDataFile(join(ROOT, "client/src/data/thoughts.ts"));
 for (const thought of thoughts) {
   const title = `${thought.title} – Schimmilab`;
   const description = thought.excerpt.slice(0, 160);

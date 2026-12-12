@@ -42,7 +42,7 @@ export default function ExperimentDetail() {
           <h1 className="text-4xl font-bold mb-8" style={{ fontFamily: "var(--font-display)" }}>
             Dieses Experiment existiert nicht.
           </h1>
-          <Link href="/experimente" className="inline-flex items-center gap-2 text-lab-cyan hover:underline">
+          <Link href="/experimente/" className="inline-flex items-center gap-2 text-lab-cyan hover:underline">
             <ArrowLeft className="w-4 h-4" />
             Zurück zu den Experimenten
           </Link>
@@ -83,7 +83,7 @@ export default function ExperimentDetail() {
           <nav className="flex items-center gap-2 text-xs text-muted-foreground mb-8" style={{ fontFamily: "var(--font-mono)" }}>
             <Link href="/" className="hover:text-lab-cyan transition-colors">Start</Link>
             <ChevronRight className="w-3 h-3" />
-            <Link href="/experimente" className="hover:text-lab-cyan transition-colors">Experimente</Link>
+            <Link href="/experimente/" className="hover:text-lab-cyan transition-colors">Experimente</Link>
             <ChevronRight className="w-3 h-3" />
             <span className="text-foreground">{experiment.id}</span>
           </nav>
@@ -243,7 +243,7 @@ export default function ExperimentDetail() {
 
                 <div className="mt-6 pt-6 border-t border-border">
                   <Link
-                    href="/experimente"
+                    href="/experimente/"
                     className="flex items-center gap-2 text-sm text-muted-foreground hover:text-lab-cyan transition-colors"
                     style={{ fontFamily: "var(--font-body)" }}
                   >
@@ -271,7 +271,7 @@ export default function ExperimentDetail() {
               {others.map((exp) => (
                 <Link
                   key={exp.id}
-                  href={`/experimente/${exp.id}`}
+                  href={`/experimente/${exp.id}/`}
                   className="group border border-border bg-card hover:border-lab-cyan/50 transition duration-300 hover:shadow-[0_0_20px_color-mix(in_oklab,var(--lab-cyan)_10%,transparent)] p-5 flex flex-col gap-3"
                 >
                   <p className="text-xs text-lab-cyan" style={{ fontFamily: "var(--font-mono)" }}>

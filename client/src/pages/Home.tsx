@@ -164,7 +164,7 @@ export default function Home() {
             {/* CTA Buttons */}
             <div className="flex flex-wrap gap-4 animate-slide-up-delay-4">
               <Link
-                href="/experimente"
+                href="/experimente/"
                 className="flex items-center gap-2 px-6 py-3 bg-lab-cyan text-background font-semibold text-sm hover:bg-lab-cyan/90 transition duration-200 hover:shadow-[0_0_20px_color-mix(in_oklab,var(--lab-cyan)_40%,transparent)]"
                 style={{ fontFamily: "var(--font-display)" }}
               >
@@ -173,7 +173,7 @@ export default function Home() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                href="/infrastruktur"
+                href="/infrastruktur/"
                 className="flex items-center gap-2 px-6 py-3 border border-lab-cyan/40 text-lab-cyan text-sm font-semibold hover:bg-lab-cyan/10 transition duration-200"
                 style={{ fontFamily: "var(--font-display)" }}
               >
@@ -230,7 +230,7 @@ export default function Home() {
               </h2>
             </div>
             <Link
-              href="/experimente"
+              href="/experimente/"
               className="hidden md:flex items-center gap-2 text-sm text-muted-foreground hover:text-lab-cyan transition-colors"
               style={{ fontFamily: "var(--font-body)" }}
             >
@@ -244,7 +244,7 @@ export default function Home() {
             {latestExperiments.map((exp, i) => (
               <Link
                 key={exp.id}
-                href={`/experimente/${exp.id}`}
+                href={`/experimente/${exp.id}/`}
                 className="group relative border border-border bg-card hover:border-lab-cyan/50 transition duration-300 hover:shadow-[0_0_25px_color-mix(in_oklab,var(--lab-cyan)_12%,transparent)] hover:-translate-y-1 p-6 flex flex-col gap-4 cursor-pointer"
                 style={{ transitionDelay: `${i * 80}ms` }}
               >
@@ -314,7 +314,7 @@ export default function Home() {
 
           <div className="mt-6 md:hidden">
             <Link
-              href="/experimente"
+              href="/experimente/"
               className="flex items-center gap-2 text-sm text-lab-cyan"
               style={{ fontFamily: "var(--font-body)" }}
             >
@@ -348,7 +348,7 @@ export default function Home() {
                 {latestThoughts.map((thought) => (
                   <Link
                     key={thought.id}
-                    href={`/gedankenraum/${thought.id}`}
+                    href={`/gedankenraum/${thought.id}/`}
                     className="group border border-border bg-card hover:border-lab-amber/40 transition duration-300 p-5 flex gap-4"
                   >
                     <div className="flex-1">
@@ -376,7 +376,7 @@ export default function Home() {
               </div>
 
               <Link
-                href="/gedankenraum"
+                href="/gedankenraum/"
                 className="mt-6 flex items-center gap-2 text-sm text-lab-amber hover:text-lab-amber/80 transition-colors"
                 style={{ fontFamily: "var(--font-body)" }}
               >
@@ -440,7 +440,7 @@ export default function Home() {
               </div>
 
               <Link
-                href="/infrastruktur"
+                href="/infrastruktur/"
                 className="mt-6 flex items-center gap-2 text-sm text-lab-cyan hover:text-lab-cyan/80 transition-colors"
                 style={{ fontFamily: "var(--font-body)" }}
               >
@@ -459,7 +459,7 @@ export default function Home() {
             {/* Bild — das echte Video-Standbild, kein Platzhalter mehr.
                 Lokal gehostet, deshalb kein Drittanbieter-Request beim Seitenaufruf. */}
             <Link
-              href="/medien"
+              href="/medien/"
               className="group w-full md:w-1/2 aspect-video md:aspect-auto md:h-80 relative overflow-hidden border border-border flex-shrink-0 block"
             >
               <img
@@ -500,7 +500,7 @@ export default function Home() {
                 Wo Arcanara philosophisch wird, wird Schimmilab technisch.
               </p>
               <Link
-                href="/medien"
+                href="/medien/"
                 className="inline-flex items-center gap-2 px-5 py-2.5 border border-lab-cyan/40 text-lab-cyan text-sm hover:bg-lab-cyan/10 transition duration-200"
                 style={{ fontFamily: "var(--font-display)" }}
               >
